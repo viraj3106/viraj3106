@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- Animated Midnight Space Header with Twinkling Effect -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030712,50:0f172a,100:1e3a8a&height=230&section=header&text=Viraj%20R.&fontSize=56&fontColor=f8fafc&animation=twinkling&fontAlignY=35&desc=DREAM%20%E2%80%A2%20BUILD%20%E2%80%A2%20INNOVATE&descSize=16&descAlignY=58&descColor=93c5fd" width="100%" />
+<!-- Unexpected Liquid-Venom Animated Header -->
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:030712,50:0f172a,100:1e3a8a&height=230&section=header&text=Viraj%20R.&fontSize=56&fontColor=f8fafc&animation=twinkling&fontAlignY=35&desc=DREAM%20%E2%80%A2%20BUILD%20%E2%80%A2%20INNOVATE&descSize=16&descAlignY=58&descColor=93c5fd" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://virajrpm.netlify.app/">
@@ -10,9 +10,15 @@
 
 <br />
 
+<!-- Animated Multi-Line Design Console -->
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=14&duration=1800&pause=600&color=38BDF8&background=030712&center=true&vCenter=true&multiline=true&width=640&height=85&lines=%3E+initializing+viraj.design...;%3E+loading+figma_tokens+%26+react_components...;%3E+status%3A+ready+to+ship+iconic+products+%E2%9C%A8" alt="Design Console" />
+
+<br />
+
 [![Portfolio](https://img.shields.io/badge/Portfolio-virajrpm.netlify.app-030712?style=for-the-badge&logo=netlify&logoColor=60A5FA)](https://virajrpm.netlify.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-viraj3106-030712?style=for-the-badge&logo=github&logoColor=F8FAFC)](https://github.com/viraj3106)
 [![Location](https://img.shields.io/badge/Tiruchirapalli%2C%20India-030712?style=for-the-badge&logo=googlemaps&logoColor=60A5FA)](https://github.com/viraj3106)
+![Profile Views](https://komarev.com/ghpvc/?username=viraj3106&color=1e3a8a&style=for-the-badge&label=PROFILE+VIEWS)
 
 <br /><br />
 
