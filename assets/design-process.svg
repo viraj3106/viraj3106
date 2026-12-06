@@ -1,118 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="140" viewBox="0 0 800 140">
-  <defs>
-    <!-- Glowing filter -->
-    <filter id="nodeGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-    
-    <!-- Spectrum Gradient for Path -->
-    <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF3B30" />
-      <stop offset="20%" stop-color="#FF6B00" />
-      <stop offset="40%" stop-color="#FFCC00" />
-      <stop offset="60%" stop-color="#22C55E" />
-      <stop offset="80%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#A855F7" />
-    </linearGradient>
-  </defs>
+<div align="center">
 
-  <style>
-    .background {
-      fill: #0F0F12;
-      stroke: rgba(255,255,255,0.05);
-      stroke-width: 1;
-    }
-    .base-path {
-      stroke: rgba(255,255,255,0.08);
-      stroke-width: 2;
-    }
-    .active-path {
-      stroke: url(#pathGrad);
-      stroke-width: 2;
-      stroke-dasharray: 660;
-      stroke-dashoffset: 660;
-      animation: fillPath 12s ease-in-out infinite alternate;
-    }
-    .traveler {
-      animation: travelNode 12s ease-in-out infinite alternate;
-    }
-    .label {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-anchor: middle;
-      fill: #8E8E93;
-    }
-    .step-label {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      text-anchor: middle;
-      fill: #FFFFFF;
-    }
-    .step-dot {
-      transition: fill 0.3s;
-    }
-    
-    @keyframes fillPath {
-      0% { stroke-dashoffset: 660; }
-      100% { stroke-dashoffset: 0; }
-    }
-    @keyframes travelNode {
-      0% { cx: 70px; cy: 70px; fill: #FF3B30; }
-      20% { cx: 202px; cy: 70px; fill: #FF6B00; }
-      40% { cx: 334px; cy: 70px; fill: #FFCC00; }
-      60% { cx: 466px; cy: 70px; fill: #22C55E; }
-      80% { cx: 598px; cy: 70px; fill: #2563EB; }
-      100% { cx: 730px; cy: 70px; fill: #A855F7; }
-    }
-  </style>
+<!-- Animated Waving Hero -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090d16,50:312e81,100:090d16&height=220&section=header&text=Hi%2C%20I'm%20Viraj%20%E2%9C%A8&fontSize=50&fontColor=f8fafc&animation=fadeIn&fontAlignY=35&desc=UI%2FUX%20Designer%20%E2%80%A2%20Product%20Designer%20%E2%80%A2%20Visual%20Storyteller&descSize=17&descAlignY=58&descColor=c4b5fd" width="100%" />
 
-  <!-- Card Background -->
-  <rect class="background" x="2" y="2" width="796" height="136" rx="8" />
+<!-- Animated Typing Tagline -->
+<a href="https://virajrpm.netlify.app/">
+  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=22&duration=2500&pause=800&color=A78BFA&center=true&vCenter=true&multiline=false&width=720&height=48&lines=Crafting+intuitive+%26+human-centered+interfaces;Building+scalable+Design+Systems+%26+Prototypes;Bridging+user+empathy+with+clean+front-end+code" alt="Typing SVG" />
+</a>
 
-  <!-- Base Connecting Line -->
-  <line class="base-path" x1="70" y1="70" x2="730" y2="70" />
-  
-  <!-- Active Spectrum Line -->
-  <line class="active-path" x1="70" y1="70" x2="730" y2="70" />
+<br />
 
-  <!-- Stages Nodes -->
-  <!-- 01 Discover -->
-  <circle class="step-dot" cx="70" cy="70" r="5" fill="#FF3B30" />
-  <text class="label" x="70" y="38">01</text>
-  <text class="step-label" x="70" y="105">DISCOVER</text>
+[![Portfolio](https://img.shields.io/badge/Portfolio-virajrpm.netlify.app-0F172A?style=for-the-badge&logo=netlify&logoColor=00C7B7)](https://virajrpm.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-viraj3106-0F172A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/viraj3106)
+[![Location](https://img.shields.io/badge/Tiruchirapalli%2C%20India-0F172A?style=for-the-badge&logo=googlemaps&logoColor=A78BFA)](https://github.com/viraj3106)
 
-  <!-- 02 Define -->
-  <circle class="step-dot" cx="202" cy="70" r="5" fill="#FF6B00" />
-  <text class="label" x="202" y="38">02</text>
-  <text class="step-label" x="202" y="105">DEFINE</text>
+<br /><br />
 
-  <!-- 03 Design -->
-  <circle class="step-dot" cx="334" cy="70" r="5" fill="#FFCC00" />
-  <text class="label" x="334" y="38">03</text>
-  <text class="step-label" x="334" y="105">DESIGN</text>
+<!-- Animated Section: About Me -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:1e1b4b,100:0f172a&height=48&text=ABOUT%20ME&fontSize=20&fontColor=A78BFA&animation=fadeIn" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=16&duration=3000&pause=1000&color=E2E8F0&center=true&vCenter=true&width=780&height=40&lines=UI%2FUX+Designer+crafting+clean%2C+accessible+%26+memorable+products;Core+Craft%3A+Design+Systems+%E2%80%A2+Interaction+Design+%E2%80%A2+User+Research;Workflow%3A+Discover+%E2%86%92+Wireframe+%E2%86%92+Prototype+%E2%86%92+Developer+Handoff" alt="About Me" />
 
-  <!-- 04 Prototype -->
-  <circle class="step-dot" cx="466" cy="70" r="5" fill="#22C55E" />
-  <text class="label" x="466" y="38">04</text>
-  <text class="step-label" x="466" y="105">PROTOTYPE</text>
+<br /><br />
 
-  <!-- 05 Build -->
-  <circle class="step-dot" cx="598" cy="70" r="5" fill="#2563EB" />
-  <text class="label" x="598" y="38">05</text>
-  <text class="step-label" x="598" y="105">BUILD</text>
+<!-- Animated Section: Design & Frontend Stack -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:1e1b4b,100:0f172a&height=48&text=DESIGN%20%26%20FRONTEND%20STACK&fontSize=20&fontColor=38BDF8&animation=fadeIn" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=15&duration=2800&pause=900&color=94A3B8&center=true&vCenter=true&width=720&height=34&lines=Figma+%E2%80%A2+Framer+%E2%80%A2+Adobe+XD+%E2%80%A2+Webflow+%E2%80%A2+Canva;HTML5+%E2%80%A2+CSS3+%E2%80%A2+Tailwind+CSS+%E2%80%A2+React+%E2%80%A2+TypeScript+%E2%80%A2+Python" alt="Stack Typing" />
 
-  <!-- 06 Iterate -->
-  <circle class="step-dot" cx="730" cy="70" r="5" fill="#A855F7" />
-  <text class="label" x="730" y="38">06</text>
-  <text class="step-label" x="730" y="105">ITERATE</text>
+<br />
 
-  <!-- Traveling Glowing Node -->
-  <circle class="traveler" cx="70" cy="70" r="8" filter="url(#nodeGlow)" stroke="#FFFFFF" stroke-width="1.5" />
-</svg>
+![Design & Frontend Icons](https://skillicons.dev/icons?i=figma,xd,webflow,html,css,tailwind,react,ts,python,git,vercel,netlify&theme=dark&perline=6)
+
+<br /><br />
+
+<!-- Animated Section: Featured Work -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:1e1b4b,100:0f172a&height=48&text=FEATURED%20WORK&fontSize=20&fontColor=F472B6&animation=fadeIn" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=16&duration=2600&pause=900&color=F8FAFC&center=true&vCenter=true&width=760&height=38&lines=MobiliIQ+%E2%80%94+Traffic+Congestion+Management+Platform;resume-magic+%E2%80%94+AI-Powered+Resume+Builder+%26+UI;Collision-1.46M+%E2%80%94+Data+Analysis+%26+Visualization;Animeverse+%E2%80%A2+editflow-ai+%E2%80%A2+Local-rag" alt="Featured Work" />
+
+<br />
+
+[![MobiliIQ](https://img.shields.io/badge/MobiliIQ-JavaScript-0F172A?style=for-the-badge&logo=javascript&logoColor=F7DF1E)](https://github.com/viraj3106/MobiliIQ)
+[![resume-magic](https://img.shields.io/badge/resume--magic-TypeScript-0F172A?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://github.com/viraj3106/resume-magic)
+[![Collision-1.46M](https://img.shields.io/badge/Collision--1.46M-Python-0F172A?style=for-the-badge&logo=python&logoColor=3776AB)](https://github.com/viraj3106/Collision-1.46M)
+[![Animeverse](https://img.shields.io/badge/Animeverse-TypeScript-0F172A?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://github.com/viraj3106/Animeverse)
+[![editflow-ai](https://img.shields.io/badge/editflow--ai-TypeScript-0F172A?style=for-the-badge&logo=typescript&logoColor=3178C6)](https://github.com/viraj3106/editflow-ai)
+[![Local-rag](https://img.shields.io/badge/Local--rag-Python-0F172A?style=for-the-badge&logo=python&logoColor=3776AB)](https://github.com/viraj3106/Local-rag)
+
+<br /><br />
+
+<!-- Animated Section: Contribution Streak -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f172a,50:1e1b4b,100:0f172a&height=48&text=CONTRIBUTION%20STREAK&fontSize=20&fontColor=34D399&animation=fadeIn" width="100%" />
+
+<br />
+
+<img src="https://streak-stats.demolab.com?user=viraj3106&theme=tokyonight&hide_border=true&background=0B1120&stroke=A78BFA&ring=38BDF8&fire=A78BFA&currStreakLabel=A78BFA" alt="GitHub Streak Stats" />
+
+<br /><br />
+
+<!-- Animated Footer -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090d16,50:312e81,100:090d16&height=110&section=footer&text=Thanks%20for%20visiting!%20Let's%20build%20something%20great.&fontSize=16&fontColor=c4b5fd&animation=fadeIn&fontAlignY=65" width="100%" alt="Footer Wave" />
+
+</div>
