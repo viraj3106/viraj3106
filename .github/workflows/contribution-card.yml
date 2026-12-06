@@ -20,10 +20,8 @@ jobs:
 
           html = urllib.request.urlopen("https://github.com/users/viraj3106/contributions").read().decode("utf-8")
           levels = re.findall(r'data-level="(\d)"', html)
-          # Pad or slice to 52 weeks x 7 days = 364 cells
           cells = ([0] * max(0, 364 - len(levels)) + [int(x) for x in levels])[-364:]
 
-          # Calculate current streak
           streak = 0
           for v in reversed(cells):
               if v > 0:
@@ -40,7 +38,10 @@ jobs:
               y = 128 + row * 17.8
               fill = palette.get(lvl, "#1E293B")
               if idx == len(cells) - 1:
-                  rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="13" height="13" rx="3" fill="{fill}" stroke="#E2E8F0" stroke-width="1.5"><animate attributeName="stroke-opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/></rect>')
+                  rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="13" height="13" rx="3" fill="{fill}" stroke="#E2E8F0" stroke-width="1.5"><animate attributeName="stroke-opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/></rect>')
+              elif lvl >= 3:
+                  delay = (idx % 7) * 0.35
+                  rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="13" height="13" rx="3" fill="{fill}"><animate attributeName="opacity" values="1;0.65;1" dur="3.2s" begin="{delay:.2f}s" repeatCount="indefinite"/></rect>')
               else:
                   rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="13" height="13" rx="3" fill="{fill}"/>')
 
@@ -52,13 +53,21 @@ jobs:
                 <stop offset="100%" stop-color="#0F172A"/>
               </linearGradient>
             </defs>
-            <rect width="1000" height="310" rx="20" fill="url(#bg)" stroke="#475569" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect width="1000" height="310" rx="20" fill="url(#bg)" stroke="#60A5FA" stroke-width="1.5">
+              <animate attributeName="stroke-opacity" values="0.25;0.6;0.25" dur="4s" repeatCount="indefinite"/>
+            </rect>
             <text x="42" y="50" fill="#F8FAFC" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="700">Contribution <tspan fill="#94A3B8" font-weight="500">Streak</tspan></text>
-            <rect x="830" y="26" width="134" height="32" rx="16" fill="#0F172A" stroke="#475569" stroke-opacity="0.6"/>
+            <rect x="830" y="26" width="134" height="32" rx="16" fill="#0F172A" stroke="#60A5FA" stroke-width="1">
+              <animate attributeName="stroke-opacity" values="0.4;0.9;0.4" dur="2.5s" repeatCount="indefinite"/>
+            </rect>
             <text x="897" y="46.5" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Inter, sans-serif" font-size="12.5" font-weight="600">⚡ Keep Building!</text>
-            <line x1="42" y1="84" x2="360" y2="84" stroke="#475569" stroke-opacity="0.45"/>
+            <line x1="42" y1="84" x2="360" y2="84" stroke="#475569">
+              <animate attributeName="stroke-opacity" values="0.25;0.65;0.25" dur="3.5s" repeatCount="indefinite"/>
+            </line>
             <text x="500" y="92" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Inter, sans-serif" font-size="26" font-weight="700">{streak} <tspan fill="#94A3B8" font-size="16" font-style="italic" font-weight="500">Days Streak</tspan></text>
-            <line x1="640" y1="84" x2="958" y2="84" stroke="#475569" stroke-opacity="0.45"/>
+            <line x1="640" y1="84" x2="958" y2="84" stroke="#475569">
+              <animate attributeName="stroke-opacity" values="0.25;0.65;0.25" dur="3.5s" repeatCount="indefinite"/>
+            </line>
             {"".join(rects)}
             <rect x="42" y="268" width="12" height="12" rx="3" fill="#1E293B"/><text x="60" y="278" fill="#94A3B8" font-family="Segoe UI, sans-serif" font-size="11.5">No contributions</text>
             <rect x="172" y="268" width="12" height="12" rx="3" fill="#334155"/><text x="190" y="278" fill="#94A3B8" font-family="Segoe UI, sans-serif" font-size="11.5">Few</text>
