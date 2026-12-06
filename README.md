@@ -1,11 +1,11 @@
 <div align="center">
 
-<!-- Animated Midnight Space Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030712,50:0f172a,100:1e3a8a&height=220&section=header&text=Viraj%20R.&fontSize=54&fontColor=f8fafc&animation=fadeIn&fontAlignY=35&desc=DREAM%20%E2%80%A2%20BUILD%20%E2%80%A2%20INNOVATE&descSize=16&descAlignY=58&descColor=93c5fd" width="100%" />
+<!-- Animated Midnight Space Header with Twinkling Effect -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030712,50:0f172a,100:1e3a8a&height=230&section=header&text=Viraj%20R.&fontSize=56&fontColor=f8fafc&animation=twinkling&fontAlignY=35&desc=DREAM%20%E2%80%A2%20BUILD%20%E2%80%A2%20INNOVATE&descSize=16&descAlignY=58&descColor=93c5fd" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://virajrpm.netlify.app/">
-  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=22&duration=2600&pause=900&color=60A5FA&center=true&vCenter=true&multiline=false&width=720&height=46&lines=Building+AI.+Designing+Products.+Shipping+Ideas.;UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Crafting+clean%2C+human-centered+digital+experiences" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=23&duration=2200&pause=700&color=60A5FA&center=true&vCenter=true&multiline=false&width=760&height=48&lines=Building+AI.+Designing+Products.+Shipping+Ideas.;UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Crafting+clean%2C+human-centered+digital+experiences" alt="Typing SVG" />
 </a>
 
 <br />
@@ -17,14 +17,14 @@
 <br /><br />
 
 <!-- Animated Section: About Me -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=ABOUT%20ME&fontSize=19&fontColor=93C5FD&animation=fadeIn" width="100%" />
-<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=16&duration=3000&pause=1000&color=E2E8F0&center=true&vCenter=true&width=780&height=40&lines=UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Design+Systems+%E2%80%A2+Interactive+Prototyping+%E2%80%A2+AI+Products;Workflow%3A+Discover+%E2%86%92+Wireframe+%E2%86%92+Prototype+%E2%86%92+Ship" alt="About Me" />
+<img src="https://capsule-render.vercel.app/api?type=soft&color=0:030712,50:1e3a8a,100:030712&height=52&text=ABOUT%20ME&fontSize=20&fontColor=F8FAFC&animation=blinking" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=16&duration=2500&pause=800&color=93C5FD&center=true&vCenter=true&width=780&height=42&lines=UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Design+Systems+%E2%80%A2+Interactive+Prototyping+%E2%80%A2+AI+Products;Workflow%3A+Discover+%E2%86%92+Wireframe+%E2%86%92+Prototype+%E2%86%92+Ship" alt="About Me" />
 
 <br /><br />
 
 <!-- Animated Section: Stack -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=TOOLKIT%20%26%20STACK&fontSize=19&fontColor=60A5FA&animation=fadeIn" width="100%" />
-<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=15&duration=2800&pause=900&color=94A3B8&center=true&vCenter=true&width=720&height=34&lines=Figma+%E2%80%A2+React+%E2%80%A2+Firebase+%E2%80%A2+GitHub+%E2%80%A2+SQL+%E2%80%A2+Notion;TypeScript+%E2%80%A2+Tailwind+CSS+%E2%80%A2+Python+%E2%80%A2+Next.js" alt="Stack Typing" />
+<img src="https://capsule-render.vercel.app/api?type=soft&color=0:030712,50:1e3a8a,100:030712&height=52&text=TOOLKIT%20%26%20STACK&fontSize=20&fontColor=F8FAFC&animation=scaleIn" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=15&duration=2400&pause=800&color=60A5FA&center=true&vCenter=true&width=740&height=36&lines=Figma+%E2%80%A2+React+%E2%80%A2+Firebase+%E2%80%A2+GitHub+%E2%80%A2+SQL+%E2%80%A2+Notion;TypeScript+%E2%80%A2+Tailwind+CSS+%E2%80%A2+Python+%E2%80%A2+Next.js" alt="Stack Typing" />
 
 <br />
 
@@ -33,8 +33,8 @@
 <br /><br />
 
 <!-- Animated Section: Featured Work -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=FEATURED%20WORK&fontSize=19&fontColor=93C5FD&animation=fadeIn" width="100%" />
-<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=16&duration=2600&pause=900&color=F8FAFC&center=true&vCenter=true&width=760&height=38&lines=MobiliIQ+%E2%80%94+Traffic+Congestion+Management+Platform;resume-magic+%E2%80%94+AI-Powered+Resume+Builder+%26+UI;Collision-1.46M+%E2%80%94+Data+Analysis+%26+Visualization;Animeverse+%E2%80%A2+editflow-ai+%E2%80%A2+Local-rag" alt="Featured Work" />
+<img src="https://capsule-render.vercel.app/api?type=soft&color=0:030712,50:1e3a8a,100:030712&height=52&text=FEATURED%20WORK&fontSize=20&fontColor=F8FAFC&animation=blinking" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=16&duration=2300&pause=800&color=E2E8F0&center=true&vCenter=true&width=760&height=40&lines=MobiliIQ+%E2%80%94+Traffic+Congestion+Management+Platform;resume-magic+%E2%80%94+AI-Powered+Resume+Builder+%26+UI;Collision-1.46M+%E2%80%94+Data+Analysis+%26+Visualization;Animeverse+%E2%80%A2+editflow-ai+%E2%80%A2+Local-rag" alt="Featured Work" />
 
 <br />
 
@@ -48,7 +48,7 @@
 <br /><br />
 
 <!-- Animated Section: Contribution Streak -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=CONTRIBUTION%20STREAK&fontSize=19&fontColor=60A5FA&animation=fadeIn" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=soft&color=0:030712,50:1e3a8a,100:030712&height=52&text=CONTRIBUTION%20STREAK&fontSize=20&fontColor=F8FAFC&animation=scaleIn" width="100%" />
 
 <br />
 
@@ -56,7 +56,9 @@
 
 <br /><br />
 
-<!-- Animated Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030712,50:0f172a,100:1e3a8a&height=115&section=footer&text=Let's%20build%20something%20amazing%20together.&fontSize=17&fontColor=93c5fd&animation=fadeIn&fontAlignY=65" width="100%" alt="Footer Wave" />
+<!-- Animated Footer Typing + Wave -->
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=18&duration=2500&pause=1000&color=93C5FD&center=true&vCenter=true&width=640&height=38&lines=Let's+build+something+amazing+together.;Open+to+UI%2FUX+Design+%26+Product+Collaborations" alt="Footer Typing" />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030712,50:0f172a,100:1e3a8a&height=115&section=footer&animation=twinkling" width="100%" alt="Footer Wave" />
 
 </div>
