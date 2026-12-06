@@ -50,7 +50,7 @@
 
 <!-- Contribution Streak -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=CONTRIBUTION%20STREAK&fontSize=19&fontColor=60A5FA&animation=fadeIn" width="100%" />
-<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=15.5&duration=2500&pause=800&color=2563EB&center=true&vCenter=true&width=760&height=38&lines=2%2C211%2B+Total+Contributions+%26+Counting;12-Day+Longest+Streak+%E2%80%A2+Shipping+Consistently;Watch+the+Contribution+Snake+Eat+My+Commits+Below" alt="Contribution Highlights" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=15.5&duration=2500&pause=800&color=2563EB&center=true&vCenter=true&width=760&height=38&lines=Keep+Building!+%E2%80%A2+Build+%E2%80%A2+Create+%E2%80%A2+Grow;Live+GitHub+Contributions+%26+Streak" alt="Contribution Highlights" />
 
 <br />
 
