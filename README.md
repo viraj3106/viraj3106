@@ -1,79 +1,62 @@
 <div align="center">
 
-<!-- Self-Hosted Macro + Micro Animated Hero -->
-<img src="./assets/hero-banner.svg" width="100%" alt="Viraj — UI/UX Designer Hero Banner" />
-
-<br />
+<!-- Animated Midnight Space Header -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030712,50:0f172a,100:1e3a8a&height=220&section=header&text=Viraj%20R.&fontSize=54&fontColor=f8fafc&animation=fadeIn&fontAlignY=35&desc=DREAM%20%E2%80%A2%20BUILD%20%E2%80%A2%20INNOVATE&descSize=16&descAlignY=58&descColor=93c5fd" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://virajrpm.netlify.app/">
-  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=21&duration=2800&pause=900&color=A78BFA&center=true&vCenter=true&multiline=false&width=640&height=42&lines=Crafting+intuitive+%26+human-centered+interfaces;Building+scalable+Design+Systems+%26+Prototypes;Bridging+user+empathy+with+clean+front-end+code" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=22&duration=2600&pause=900&color=60A5FA&center=true&vCenter=true&multiline=false&width=720&height=46&lines=Building+AI.+Designing+Products.+Shipping+Ideas.;UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Crafting+clean%2C+human-centered+digital+experiences" alt="Typing SVG" />
 </a>
 
 <br />
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-virajrpm.netlify.app-0F172A?style=for-the-badge&logo=netlify&logoColor=00C7B7)](https://virajrpm.netlify.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-viraj3106-0F172A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/viraj3106)
-[![Location](https://img.shields.io/badge/Tiruchirapalli%2C%20India-0F172A?style=for-the-badge&logo=googlemaps&logoColor=A78BFA)](https://github.com/viraj3106)
+[![Portfolio](https://img.shields.io/badge/Portfolio-virajrpm.netlify.app-030712?style=for-the-badge&logo=netlify&logoColor=60A5FA)](https://virajrpm.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-viraj3106-030712?style=for-the-badge&logo=github&logoColor=F8FAFC)](https://github.com/viraj3106)
+[![Location](https://img.shields.io/badge/Tiruchirapalli%2C%20India-030712?style=for-the-badge&logo=googlemaps&logoColor=60A5FA)](https://github.com/viraj3106)
 
-</div>
+<br /><br />
 
----
+<!-- Animated Section: About Me -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=ABOUT%20ME&fontSize=19&fontColor=93C5FD&animation=fadeIn" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=16&duration=3000&pause=1000&color=E2E8F0&center=true&vCenter=true&width=780&height=40&lines=UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Design+Systems+%E2%80%A2+Interactive+Prototyping+%E2%80%A2+AI+Products;Workflow%3A+Discover+%E2%86%92+Wireframe+%E2%86%92+Prototype+%E2%86%92+Ship" alt="About Me" />
 
-### 🎨 About Me
+<br /><br />
 
-<div align="center">
-  <img src="./assets/about-me.svg" width="100%" alt="Animated About Me Card" />
-</div>
-
----
-
-### ⚡ Design Workflow
-
-<div align="center">
-  <img src="./assets/design-process.svg" width="100%" alt="Animated UI/UX Design Workflow" />
-</div>
-
----
-
-### 🛠️ Design & Frontend Stack
-
-<div align="center">
-  <img src="./assets/tech-stack.svg" width="100%" alt="Animated Design and Frontend Stack" />
-</div>
-
----
-
-### ✨ Featured Work
-
-<div align="center">
-  <img src="./assets/featured-repos.svg" width="100%" alt="Animated Featured Repositories" />
-</div>
+<!-- Animated Section: Stack -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=TOOLKIT%20%26%20STACK&fontSize=19&fontColor=60A5FA&animation=fadeIn" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=15&duration=2800&pause=900&color=94A3B8&center=true&vCenter=true&width=720&height=34&lines=Figma+%E2%80%A2+React+%E2%80%A2+Firebase+%E2%80%A2+GitHub+%E2%80%A2+SQL+%E2%80%A2+Notion;TypeScript+%E2%80%A2+Tailwind+CSS+%E2%80%A2+Python+%E2%80%A2+Next.js" alt="Stack Typing" />
 
 <br />
 
-<div align="center">
+![Stack Icons](https://skillicons.dev/icons?i=figma,react,firebase,github,mysql,notion,ts,tailwind,python,nextjs,vercel,netlify&theme=dark&perline=6)
 
-| Project | Focus | Links |
-| :--- | :--- | :--- |
-| **[MobiliIQ](https://github.com/viraj3106/MobiliIQ)** | Traffic Congestion Management Platform | [Repo](https://github.com/viraj3106/MobiliIQ) |
-| **[resume-magic](https://github.com/viraj3106/resume-magic)** | AI-Powered Resume Builder & UI | [Live Demo](https://resume-magic-eta.vercel.app) • [Repo](https://github.com/viraj3106/resume-magic) |
-| **[Collision-1.46M](https://github.com/viraj3106/Collision-1.46M)** | Data Analysis & Visualization (★ 2) | [Repo](https://github.com/viraj3106/Collision-1.46M) |
-| **[Animeverse](https://github.com/viraj3106/Animeverse)** | Interactive Web Experience & UI | [Repo](https://github.com/viraj3106/Animeverse) |
-| **[editflow-ai](https://github.com/viraj3106/editflow-ai)** | AI-Assisted Editing Workflow | [Repo](https://github.com/viraj3106/editflow-ai) |
-| **[Local-rag](https://github.com/viraj3106/Local-rag)** | Local Retrieval-Augmented Generation | [Repo](https://github.com/viraj3106/Local-rag) |
+<br /><br />
 
-</div>
+<!-- Animated Section: Featured Work -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=FEATURED%20WORK&fontSize=19&fontColor=93C5FD&animation=fadeIn" width="100%" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=16&duration=2600&pause=900&color=F8FAFC&center=true&vCenter=true&width=760&height=38&lines=MobiliIQ+%E2%80%94+Traffic+Congestion+Management+Platform;resume-magic+%E2%80%94+AI-Powered+Resume+Builder+%26+UI;Collision-1.46M+%E2%80%94+Data+Analysis+%26+Visualization;Animeverse+%E2%80%A2+editflow-ai+%E2%80%A2+Local-rag" alt="Featured Work" />
 
----
+<br />
 
-### 🔥 Contribution Streak
+[![MobiliIQ](https://img.shields.io/badge/MobiliIQ-JavaScript-030712?style=for-the-badge&logo=javascript&logoColor=60A5FA)](https://github.com/viraj3106/MobiliIQ)
+[![resume-magic](https://img.shields.io/badge/resume--magic-TypeScript-030712?style=for-the-badge&logo=typescript&logoColor=60A5FA)](https://github.com/viraj3106/resume-magic)
+[![Collision-1.46M](https://img.shields.io/badge/Collision--1.46M-Python-030712?style=for-the-badge&logo=python&logoColor=60A5FA)](https://github.com/viraj3106/Collision-1.46M)
+[![Animeverse](https://img.shields.io/badge/Animeverse-TypeScript-030712?style=for-the-badge&logo=typescript&logoColor=60A5FA)](https://github.com/viraj3106/Animeverse)
+[![editflow-ai](https://img.shields.io/badge/editflow--ai-TypeScript-030712?style=for-the-badge&logo=typescript&logoColor=60A5FA)](https://github.com/viraj3106/editflow-ai)
+[![Local-rag](https://img.shields.io/badge/Local--rag-Python-030712?style=for-the-badge&logo=python&logoColor=60A5FA)](https://github.com/viraj3106/Local-rag)
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=viraj3106&theme=tokyonight&hide_border=true&background=0B1120&stroke=A78BFA&ring=38BDF8&fire=A78BFA&currStreakLabel=A78BFA" alt="GitHub Streak Stats" />
-</div>
+<br /><br />
 
----
+<!-- Animated Section: Contribution Streak -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=CONTRIBUTION%20STREAK&fontSize=19&fontColor=60A5FA&animation=fadeIn" width="100%" />
+
+<br />
+
+<img src="https://streak-stats.demolab.com?user=viraj3106&theme=tokyonight&hide_border=true&background=030712&stroke=1E3A8A&ring=60A5FA&fire=93C5FD&currStreakLabel=60A5FA" alt="GitHub Streak Stats" />
+
+<br /><br />
 
 <!-- Animated Footer -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:090d16,50:1e1b4b,100:090d16&height=100&section=footer" width="100%" alt="Footer Wave" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030712,50:0f172a,100:1e3a8a&height=115&section=footer&text=Let's%20build%20something%20amazing%20together.&fontSize=17&fontColor=93c5fd&animation=fadeIn&fontAlignY=65" width="100%" alt="Footer Wave" />
+
+</div>
