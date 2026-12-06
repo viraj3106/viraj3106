@@ -22,11 +22,9 @@
 
 ### 🎨 About Me
 
-I'm **Viraj**, a **UI/UX Designer** based in Tiruchirapalli, India, focused on crafting clean, accessible, and memorable digital experiences. I love turning complex workflows into intuitive interfaces—from early user research and wireframes to interactive prototypes and developer-ready design systems.
-
-- ✨ **Core Craft:** UI/UX Design, Design Systems, Interaction Design, User Research
-- 🧩 **End-to-End Flow:** Research → Wireframes → High-Fidelity UI → Motion & Handoff
-- 🌐 **Portfolio:** [virajrpm.netlify.app](https://virajrpm.netlify.app/)
+<div align="center">
+  <img src="./assets/about-me.svg" width="100%" alt="Animated About Me Card" />
+</div>
 
 ---
 
