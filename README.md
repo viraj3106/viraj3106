@@ -5,7 +5,7 @@
 
 <!-- Animated Typing Tagline -->
 <a href="https://virajrpm.netlify.app/">
-  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=22&duration=2600&pause=900&color=60A5FA&center=true&vCenter=true&multiline=false&width=720&height=46&lines=Building+AI.+Designing+Products.+Shipping+Ideas.;UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Crafting+clean%2C+human-centered+digital+experiences" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=22&duration=2600&pause=900&color=2563EB&center=true&vCenter=true&multiline=false&width=720&height=46&lines=Building+AI.+Designing+Products.+Shipping+Ideas.;UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Crafting+clean%2C+human-centered+digital+experiences" alt="Typing SVG" />
 </a>
 
 <br />
@@ -19,13 +19,13 @@
 
 <!-- About Me -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=ABOUT%20ME&fontSize=19&fontColor=93C5FD&animation=fadeIn" width="100%" />
-<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=16&duration=3000&pause=1000&color=E2E8F0&center=true&vCenter=true&width=780&height=40&lines=UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Design+Systems+%E2%80%A2+Interactive+Prototyping+%E2%80%A2+AI+Products;Workflow%3A+Discover+%E2%86%92+Wireframe+%E2%86%92+Prototype+%E2%86%92+Ship" alt="About Me" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=16&duration=3000&pause=1000&color=2563EB&center=true&vCenter=true&width=780&height=40&lines=UI%2FUX+Designer+%E2%80%A2+Product+Thinker+%E2%80%A2+Student+Builder;Design+Systems+%E2%80%A2+Interactive+Prototyping+%E2%80%A2+AI+Products;Workflow%3A+Discover+%E2%86%92+Wireframe+%E2%86%92+Prototype+%E2%86%92+Ship" alt="About Me" />
 
 <br /><br />
 
 <!-- Stack -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=TOOLKIT%20%26%20STACK&fontSize=19&fontColor=60A5FA&animation=fadeIn" width="100%" />
-<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=15&duration=2800&pause=900&color=94A3B8&center=true&vCenter=true&width=720&height=34&lines=Figma+%E2%80%A2+React+%E2%80%A2+Firebase+%E2%80%A2+GitHub+%E2%80%A2+SQL+%E2%80%A2+Notion;TypeScript+%E2%80%A2+Tailwind+CSS+%E2%80%A2+Python+%E2%80%A2+Next.js" alt="Stack Typing" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=500&size=15&duration=2800&pause=900&color=2563EB&center=true&vCenter=true&width=720&height=34&lines=Figma+%E2%80%A2+React+%E2%80%A2+Firebase+%E2%80%A2+GitHub+%E2%80%A2+SQL+%E2%80%A2+Notion;TypeScript+%E2%80%A2+Tailwind+CSS+%E2%80%A2+Python+%E2%80%A2+Next.js" alt="Stack Typing" />
 
 <br />
 
@@ -35,7 +35,7 @@
 
 <!-- Featured Work -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:030712,50:0f172a,100:030712&height=46&text=FEATURED%20WORK&fontSize=19&fontColor=93C5FD&animation=fadeIn" width="100%" />
-<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=16&duration=2600&pause=900&color=F8FAFC&center=true&vCenter=true&width=760&height=38&lines=MobiliIQ+%E2%80%94+Traffic+Congestion+Management+Platform;resume-magic+%E2%80%94+AI-Powered+Resume+Builder+%26+UI;Collision-1.46M+%E2%80%94+Data+Analysis+%26+Visualization;Animeverse+%E2%80%A2+editflow-ai+%E2%80%A2+Local-rag" alt="Featured Work" />
+<img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=600&size=16&duration=2600&pause=900&color=2563EB&center=true&vCenter=true&width=760&height=38&lines=MobiliIQ+%E2%80%94+Traffic+Congestion+Management+Platform;resume-magic+%E2%80%94+AI-Powered+Resume+Builder+%26+UI;Collision-1.46M+%E2%80%94+Data+Analysis+%26+Visualization;Animeverse+%E2%80%A2+editflow-ai+%E2%80%A2+Local-rag" alt="Featured Work" />
 
 <br />
 
