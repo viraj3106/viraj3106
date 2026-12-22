@@ -17,7 +17,42 @@ I'm a computer science student who designs products and builds them. I start wit
 
 <p><a href="https://virajrpm.netlify.app/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/results-dark-m.svg"><source media="(max-width: 600px)" srcset="assets/studio/results-light-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/results-dark.svg"><img src="assets/studio/results-light.svg" alt="AI Pamphlet Generator: roughly 55 clicks redesigned as one flow. BOCT: 90% of business info in one landing page. Ollama alternative: local AI setup guided across 7 core screens." width="100%"></picture></a></p>
 
-The case studies are in [my portfolio](https://virajrpm.netlify.app/).
+Open one for the story:
+
+<details>
+<summary><b>AI Pamphlet Generator: from 55 clicks to one flow</b></summary>
+
+**Problem.** Small businesses need professional marketing material fast. I checked the problem with 10 potential users before scoping anything.
+
+**What I did.** I wrote the requirements and user flows for three core features, then redesigned the whole journey in Figma.
+
+**Result.** A process of roughly 55 clicks became a single flow.
+
+</details>
+
+<details>
+<summary><b>BOCT: one page instead of a scattered search</b></summary>
+
+**Problem.** People struggled to find business information across a fragmented landing experience.
+
+**What I did.** I defined the positioning and conversion goals, then built responsive, mobile-first layouts and flows.
+
+**Result.** 90% of the business information now sits in one place.
+
+</details>
+
+<details>
+<summary><b>Ollama alternative: local AI without the setup pain</b></summary>
+
+**Problem.** Running AI models locally is hard to set up. I hit the pain points myself and turned them into a short PRD.
+
+**What I did.** I took onboarding through 4 to 5 redesign cycles, hiding the complex setup behind guided steps.
+
+**Result.** A clear structure across 7 core screens for managing models.
+
+</details>
+
+More in [my portfolio](https://virajrpm.netlify.app/).
 
 ## Things I built
 
@@ -30,6 +65,17 @@ The case studies are in [my portfolio](https://virajrpm.netlify.app/).
 <p><a href="https://github.com/viraj3106/Animeverse"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/animeverse-dark-m.svg"><source media="(max-width: 600px)" srcset="assets/studio/animeverse-light-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/animeverse-dark.svg"><img src="assets/studio/animeverse-light.svg" alt="Anime Verse: a real-time 1v1 crossover battle game you play in the browser. TypeScript." width="100%"></picture></a></p>
 
 Also: [resume-magic](https://github.com/viraj3106/resume-magic), an AI resume builder, and [editflow-ai](https://github.com/viraj3106/editflow-ai).
+
+## Which one would you ship?
+
+<!-- play:start -->
+Someone taps delete. Which dialog would you ship? Pick one and I'll tell you what I'd do. Three rounds.
+
+<p>
+<a href="play/1-n.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/studio/play-1a-dark.svg"><img src="assets/studio/play-1a-light.svg" alt="Option A. Dialog: Are you sure? Buttons: No, Yes." width="49%"></picture></a>
+<a href="play/1-y.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/studio/play-1b-dark.svg"><img src="assets/studio/play-1b-light.svg" alt="Option B. Dialog: Delete this project? Buttons: Keep it, Delete project." width="49%"></picture></a>
+</p>
+<!-- play:end -->
 
 ## How a screen gets made
 
@@ -47,15 +93,6 @@ Also: [resume-magic](https://github.com/viraj3106/resume-magic), an AI resume bu
   <source media="(max-width: 600px)" srcset="assets/studio/tools-light-m.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/studio/tools-dark.svg">
   <img src="assets/studio/tools-light.svg" alt="Tools I use: Figma, Stitch, Antigravity and Claude Code, plus React, Next.js, TypeScript, Tailwind CSS, Python, Firebase, MySQL, GitHub, Vercel, Netlify, Lovable, Replit, Claude, ChatGPT, Notion, Jira, Miro and Canva." width="100%">
-</picture>
-
-## The small stuff
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/micro-dark-m.svg">
-  <source media="(max-width: 600px)" srcset="assets/studio/micro-light-m.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/studio/micro-dark.svg">
-  <img src="assets/studio/micro-light.svg" alt="Small interface animations: toggle, submit button, slider, checkbox, like and tabs." width="100%">
 </picture>
 
 ## Lately

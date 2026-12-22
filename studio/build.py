@@ -1,6 +1,7 @@
 """Build every static panel: python3 studio/build.py  ->  assets/studio/*.svg"""
 import sys
 from pathlib import Path
+import play
 from kit import Svg, measure, OUT, IO, SPRING
 
 DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent.parent / "assets" / "studio"
@@ -54,7 +55,7 @@ def hero(theme, m):
         if i == 0:
             f = f"0%,{b - 3}%{{{on}}}{b}%{{{up}}}{b + .1}%,96%{{{dn}}}100%{{{on}}}"
         else:
-            f = f"0%,{a - 1.8}%{{{dn}}}{a + 2}%,{b - 3}%{{{on}}}{b - .5}%,100%{{{up}}}"
+            f = f"0%,{a - .4}%{{{dn}}}{a + 2}%,{b - 3}%{{{on}}}{b - .5}%,100%{{{up}}}"
         hide = "" if i == 0 else 'opacity="0"'
         s.add(f'<g class="{s.anim(f, 12, OUT, 3.6)}" {hide}>{s.text(x0, ry, w, rs, "E", c["sel"])}</g>')
     s.add("</g>")
@@ -194,55 +195,6 @@ def process(theme, m):
         f += f"{a:.1f}%,{(b if i < 3 else 96):.1f}%{{transform:translate({x - ex:.0f}px,{y - ey:.0f}px)}}"
     f += f"100%{{transform:translate({stops[0][0] - ex:.0f}px,{stops[0][1] - ey:.0f}px)}}"
     s.add(f'<g transform="translate({ex} {ey})">{s.cursor("Viraj", c["sel"], c["onsel"], s.anim(f, L, IO))}</g>')
-    return s
-
-
-# ---------------------------------------------------------------- micro-interactions
-def micro(theme, m):
-    W, H = (420, 330) if m else (840, 190)
-    s = Svg(W, H, theme, "A sheet of small interface animations: toggle, submit button, slider, checkbox, like and tabs.")
-    c = s.c
-    cols, rows = (2, 3) if m else (3, 2)
-    cw, rh = W / cols, (H - 20) / rows
-    ctr = lambda i: (cw * (i % cols) + cw / 2, 10 + rh * (i // cols) + rh / 2)
-    # toggle
-    x, y = ctr(0)
-    s.add(rect(x - 38, y - 21, 76, 42, 21, c["line"]))
-    s.add(rect(x - 38, y - 21, 76, 42, 21, c["you"], f'class="{s.anim("0%,20%,92%,100%{opacity:0}28%,84%{opacity:1}", 4)}"'))
-    s.add(circ(x + 17, y, 16, "#FFFFFF", f'class="{s.anim("0%,20%,94%,100%{transform:translateX(-34px)}30%,84%{transform:none}", 4, SPRING)}"'))
-    # submit: label -> spinner -> tick
-    x, y = ctr(1)
-    sq = s.anim("0%,14%,100%{transform:none}18%{transform:scale(.94)}24%,92%{transform:none}", 5, OUT)
-    s.add(f'<g class="{sq} c">{rect(x - 66, y - 23, 132, 46, 12, c["sel"])}'
-          f'<g class="{s.anim("0%,18%,94%,100%{opacity:1;transform:none}23%,90%{opacity:0;transform:translateY(-8px)}", 5)}">{s.text(x, y + 6, "Submit", 18, "S", c["onsel"], "middle")}</g>'
-          f'<g opacity="0" class="{s.anim("0%,22%,54%,100%{opacity:0}26%,50%{opacity:1}", 5)}"><circle cx="{x}" cy="{y}" r="11" fill="none" stroke="{c["onsel"]}" stroke-width="3" stroke-dasharray="46 24" class="{s.anim("to{transform:rotate(360deg)}", .8, "linear")} c"/></g>'
-          f'<path opacity="0" class="{s.anim("0%,53%{opacity:0;stroke-dashoffset:34}54%{opacity:1;stroke-dashoffset:34}62%,88%{opacity:1;stroke-dashoffset:0}92%,100%{opacity:0;stroke-dashoffset:0}", 5)}" d="M{x - 11} {y}l8 8l15 -16" stroke-dasharray="34" fill="none" stroke="{c["onsel"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>')
-    # slider
-    x, y = ctr(2)
-    mv = "0%,8%,100%{transform:translateX(-92px)}34%,46%{transform:translateX(12px)}70%,86%{transform:translateX(-34px)}"
-    fl = "0%,8%,100%{transform:scaleX(.2)}34%,46%{transform:scaleX(1.08)}70%,86%{transform:scaleX(.686)}"
-    s.add(rect(x - 78, y - 4, 156, 8, 4, c["line"]),
-          rect(x - 78, y - 4, 117, 8, 4, c["you"], f'class="{s.anim(fl.replace("scaleX(.2)", "scaleX(.214)").replace("1.08", "1.103").replace(".686", ".709"), 5.5, extra="transform-box:fill-box;transform-origin:0 50%")}"'),
-          circ(x + 39, y, 14, c["panel"], f'stroke="{c["you"]}" stroke-width="4" class="{s.anim(mv, 5.5)}"'))
-    # checkbox
-    x, y = ctr(3)
-    lab = measure("Ship it", 20, "S")
-    x0 = x - (34 + lab) / 2
-    s.add(rect(x0, y - 12, 24, 24, 6, "none", f'stroke="{c["sub"]}" stroke-width="2.5"'),
-          f'<g class="{s.anim("0%,24%,94%,100%{opacity:0;transform:scale(.3)}32%,88%{opacity:1;transform:none}", 4.4, SPRING)} c">{rect(x0 - 1, y - 13, 26, 26, 7, c["sel"])}'
-          f'<path d="M{x0 + 6} {y}l5 5l8 -9" fill="none" stroke="{c["onsel"]}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>', s.text(x0 + 34, y + 7, "Ship it", 20, "S"))
-    # like
-    x, y = ctr(4)
-    heart = f"M{x} {y + 17}C{x - 34} {y - 4} {x - 17} {y - 26} {x} {y - 9}C{x + 17} {y - 26} {x + 34} {y - 4} {x} {y + 17}Z"
-    s.add(f'<path d="{heart}" fill="none" stroke="{c["sub"]}" stroke-width="2.5"/>')
-    for i, (ox, oy) in enumerate([(0, -34), (30, -16), (30, 16), (0, 34), (-30, 16), (-30, -16)]):
-        s.add(circ(x + ox, y + oy, 3.5, c["note"] if i % 2 else c["you"], f'opacity="0" class="{s.anim(f"0%,30%{{opacity:0;transform:translate({-ox}px,{-oy}px)}}34%{{opacity:1}}46%,100%{{opacity:0;transform:none}}", 3.6, OUT)}"'))
-    s.add(f'<path class="{s.anim("0%,28%,95%,100%{opacity:0;transform:scale(.2)}38%,90%{opacity:1;transform:none}", 3.6, SPRING)} c" d="{heart}" fill="{c["sel"]}"/>')
-    # tabs
-    x, y = ctr(5)
-    s.add(rect(x - 90, y - 21, 180, 42, 12, c["soft"]),
-          rect(x - 86, y - 17, 84, 34, 9, c["panel"] if theme == "light" else c["line"], f'class="{s.anim("0%,40%,96%,100%{transform:none}50%,88%{transform:translateX(88px)}", 4.8, SPRING)}"'),
-          s.text(x - 44, y + 6, "Design", 17, "S", anchor="middle"), s.text(x + 44, y + 6, "Code", 17, "S", anchor="middle"))
     return s
 
 
@@ -453,14 +405,17 @@ def link(label, primary):
     return make
 
 
-PANELS = {"hero": hero, "results": results, "link-resume": link("Resume", False), "process": process, "micro": micro, "tools": tools, "link-portfolio": link("See my portfolio", True), "link-linkedin": link("LinkedIn", False)}
+PANELS = {"hero": hero, "results": results, "link-resume": link("Resume", False), "process": process, "tools": tools, "link-portfolio": link("See my portfolio", True), "link-linkedin": link("LinkedIn", False)}
 PANELS |= {k: project(k, i % 2 == 1) for i, k in enumerate(PROJECTS)}
+PANELS |= play.PANELS
 
 if __name__ == "__main__":
     DEST.mkdir(parents=True, exist_ok=True)
     for name, fn in PANELS.items():
         for theme in ("light", "dark"):
-            for m in ((False,) if name.startswith("link") else (False, True)):
+            for m in ((False,) if name.startswith(("link", "play")) else (False, True)):
                 out = DEST / f"{name}-{theme}{'-m' if m else ''}.svg"
                 out.write_text(fn(theme, m).render(), encoding="utf-8")
                 print(f"{out.name:32}{out.stat().st_size / 1024:6.1f} KB")
+    if len(sys.argv) == 1:
+        play.write_pages()
