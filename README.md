@@ -1,9 +1,4 @@
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/hero-dark-m.svg">
-  <source media="(max-width: 600px)" srcset="assets/studio/hero-light-m.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/studio/hero-dark.svg">
-  <img src="assets/studio/hero-light.svg" alt="Viraj R designs interfaces, prototypes ideas and ships products. Open to product and design internships." width="100%">
-</picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/studio/hero-still-m.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-still.svg"><source media="(max-width: 600px)" srcset="assets/studio/hero-m.svg"><img src="assets/studio/hero.svg" alt="Viraj R designs interfaces, prototypes ideas and ships products. Open to product and design internships." width="100%"></picture>
 
 I'm a computer science student who designs products and builds them. I start with the people who'll use it, prototype in Figma, and stay with the work until it ships.
 
@@ -56,13 +51,13 @@ More in [my portfolio](https://virajrpm.netlify.app/).
 
 ## Things I built
 
-<p><a href="https://github.com/viraj3106/MobiliIQ"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/mobiliiq-dark-m.svg"><source media="(max-width: 600px)" srcset="assets/studio/mobiliiq-light-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/mobiliiq-dark.svg"><img src="assets/studio/mobiliiq-light.svg" alt="MobiliiQ: spots traffic bottlenecks and sends the nearest unit, in simulation. JavaScript." width="100%"></picture></a></p>
+<p><a href="https://github.com/viraj3106/MobiliIQ"><picture><source media="(max-width: 600px)" srcset="assets/studio/mobiliiq-m.svg"><img src="assets/studio/mobiliiq.svg" alt="MobiliiQ: spots traffic bottlenecks and sends the nearest unit, in simulation. JavaScript." width="100%"></picture></a></p>
 
-<p><a href="https://github.com/viraj3106/Local-rag"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/omnisearch-dark-m.svg"><source media="(max-width: 600px)" srcset="assets/studio/omnisearch-light-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/omnisearch-dark.svg"><img src="assets/studio/omnisearch-light.svg" alt="OmniSearch: searches your PDFs, images and audio without leaving your laptop. Python." width="100%"></picture></a></p>
+<p><a href="https://github.com/viraj3106/Local-rag"><picture><source media="(max-width: 600px)" srcset="assets/studio/omnisearch-m.svg"><img src="assets/studio/omnisearch.svg" alt="OmniSearch: searches your PDFs, images and audio without leaving your laptop. Python." width="100%"></picture></a></p>
 
-<p><a href="https://github.com/viraj3106/Collision-1.46M"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/collision-dark-m.svg"><source media="(max-width: 600px)" srcset="assets/studio/collision-light-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/collision-dark.svg"><img src="assets/studio/collision-light.svg" alt="Collision: a compact language model with its own NLP toolkit, for edge devices. Python." width="100%"></picture></a></p>
+<p><a href="https://github.com/viraj3106/Collision-1.46M"><picture><source media="(max-width: 600px)" srcset="assets/studio/collision-m.svg"><img src="assets/studio/collision.svg" alt="Collision: a compact language model with its own NLP toolkit, for edge devices. Python." width="100%"></picture></a></p>
 
-<p><a href="https://github.com/viraj3106/Animeverse"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/studio/animeverse-dark-m.svg"><source media="(max-width: 600px)" srcset="assets/studio/animeverse-light-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/studio/animeverse-dark.svg"><img src="assets/studio/animeverse-light.svg" alt="Anime Verse: a real-time 1v1 crossover battle game you play in the browser. TypeScript." width="100%"></picture></a></p>
+<p><a href="https://github.com/viraj3106/Animeverse"><picture><source media="(max-width: 600px)" srcset="assets/studio/animeverse-m.svg"><img src="assets/studio/animeverse.svg" alt="Anime Verse: a real-time 1v1 crossover battle game you play in the browser. TypeScript." width="100%"></picture></a></p>
 
 Also: [resume-magic](https://github.com/viraj3106/resume-magic), an AI resume builder, and [editflow-ai](https://github.com/viraj3106/editflow-ai).
 

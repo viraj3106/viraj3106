@@ -1,8 +1,9 @@
 """Build every static panel: python3 studio/build.py  ->  assets/studio/*.svg"""
+import re
 import sys
 from pathlib import Path
 import play
-from kit import Svg, measure, OUT, IO, SPRING
+from kit import GLYPHS, Svg, measure, OUT, IO, SPRING
 
 DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent.parent / "assets" / "studio"
 
@@ -16,63 +17,77 @@ def circ(x, y, r, fill="none", extra=""):
 
 
 # ---------------------------------------------------------------- hero
-def hero(theme, m):
-    W, H = (420, 326) if m else (840, 500)
-    s = Svg(W, H, theme, "Viraj R designs interfaces, prototypes ideas and ships products. Open to product and design internships.")
-    c = s.c
-    x0 = 28 if m else 44
-    size = (W - 2 * x0) / measure("Viraj R", 1, "D")
-    bx, by, bw, bh = x0 - 10, 34 if m else 40, W - 2 * x0 + 20, size * 1.06
-    base, k = by + size * .80, .36
-    # Name, box and cursor share one clock and one easing, so the drag stays locked together.
-    p0, p1, D = 14, 62, 3.2
-    hold = lambda a: f"0%,{p0}%{{transform:{a};animation-timing-function:{IO}}}{p1}%,100%{{transform:none}}"
-    dx, dy = -(1 - k) * bw, -(1 - k) * bh
-    grow = s.anim(hold(f"scale({k})"), D, loop=False, extra=f"transform-origin:{bx:.1f}px {by:.1f}px")
-    s.add(f'<g class="{grow}">{s.text(x0, base, "Viraj R", size, "D")}</g>')
-    # The selection is scaffolding: it does its job, then leaves the name alone.
-    gone = s.anim("0%,72%{opacity:1}86%,100%{opacity:0}", D, "linear", loop=False)
-    s.add(f'<g opacity="0" class="{gone}"><g class="{grow}">'
-          f'{rect(bx, by, bw, bh, 0, "none", f"""stroke="{c["sel"]}" stroke-width="1.5" vector-effect="non-scaling-stroke" """)}</g>')
-    for hx, hy in ((0, 0), (1, 0), (0, 1), (1, 1)):
-        cls = s.anim(hold(f"translate({dx * hx:.1f}px,{dy * hy:.1f}px)"), D, loop=False)
-        s.add(rect(bx + bw * hx - 4, by + bh * hy - 4, 8, 8, 0, c["canvas"], f'class="{cls}" stroke="{c["sel"]}" stroke-width="1.5"'))
-    ex, ey = bx + bw, by + bh
-    drag = s.anim(f"0%{{transform:translate({dx + 70:.1f}px,{dy + 90:.1f}px);opacity:0;animation-timing-function:{OUT}}}"
-                  f"{p0 - 2}%,{p0}%{{transform:translate({dx:.1f}px,{dy:.1f}px);opacity:1;animation-timing-function:{IO}}}"
-                  f"{p1}%,100%{{transform:none;opacity:1}}", D, loop=False)
-    s.add(f'<g transform="translate({ex:.1f} {ey:.1f})"><path class="{drag}" d="M0 0V20L5.4 15.2 9 23 12.6 21.3 9.1 13.7 16.2 13.4Z" fill="{c["sel"]}"/></g></g>')
+INK, PAPER, RED, YELLOW, GREEN, PINK = "#17171B", "#FFFFFF", "#F4512C", "#FFD449", "#00604F", "#FFB3A3"
 
-    # The sentence finishes itself.
-    words = ["designs interfaces", "prototypes ideas", "ships products"]
-    rs = 36 if m else 58
-    ry = by + bh + (46 if m else 66)
-    late = s.anim("from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}", 1.2, OUT, 2.4, False)
-    s.add(f'<g class="{late}">')
-    for i, w in enumerate(words):
-        a, b = i * 100 / 3, (i + 1) * 100 / 3
-        on, up, dn = "opacity:1;transform:none", "opacity:0;transform:translateY(-16px)", "opacity:0;transform:translateY(16px)"
-        if i == 0:
-            f = f"0%,{b - 3}%{{{on}}}{b}%{{{up}}}{b + .1}%,96%{{{dn}}}100%{{{on}}}"
-        else:
-            f = f"0%,{a - .4}%{{{dn}}}{a + 2}%,{b - 3}%{{{on}}}{b - .5}%,100%{{{up}}}"
-        hide = "" if i == 0 else 'opacity="0"'
-        s.add(f'<g class="{s.anim(f, 12, OUT, 3.6)}" {hide}>{s.text(x0, ry, w, rs, "E", c["sel"])}</g>')
-    s.add("</g>")
 
-    # A hairline draws across, then the one fact a recruiter needs.
-    ly = H - (72 if m else 70)
-    rule = s.anim("from{transform:scaleX(0)}to{transform:none}", 1.6, IO, 2.6, False, f"transform-origin:{x0}px 0")
-    fade = s.anim("from{opacity:0}to{opacity:1}", 1.2, "ease-out", 3.4, False)
-    pulse = s.anim("0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.8)}", 2.8, OUT)
-    fs = 17 if m else 20
-    s.add(f'<path class="{rule}" d="M{x0} {ly}H{W - x0}" stroke="{c["line"]}" stroke-width="1.5"/><g class="{fade}">',
-          circ(x0 + 6, ly + 32, 5, c["you"], f'class="{pulse} c"'), circ(x0 + 6, ly + 32, 5, c["you"]),
-          s.text(x0 + 24, ly + 32 + fs * .35, "Open to product and design internships", fs, "S"))
-    if not m:
-        s.add(s.text(W - x0, ly + 39, "Tiruchirappalli, India", fs, "B", c["sub"], "end"))
-    s.add("</g>")
-    return s
+def flex_name(x0, base, width, size, still):
+    """VIRAJ, set in a variable font. Weight and width pass from letter to letter; the word always fills the measure."""
+    word, flex = "VIRAJ", GLYPHS["flex"]
+    state = lambda i, on: "rest" if on is None else ("big", "near", "thin", "thin", "thin")[abs(i - on)]
+    frames = [None, 0, 1, 2, 3, 4, None]
+    xs, ds = [[] for _ in word], [[] for _ in word]
+    for on in frames:
+        use = [flex[state(i, on)][ch] for i, ch in enumerate(word)]
+        k = width / (sum(a for a, _ in use) * size / 1000)
+        pen = x0
+        for i, (a, d) in enumerate(use):
+            # bake the horizontal fit into the outline so letters and gaps move as one
+            nums = iter(range(10 ** 6))
+            d = re.sub(r"-?\d+", lambda q: str(round(int(q[0]) * k)) if next(nums) % 2 == 0 else q[0], d)
+            xs[i].append(f"{pen:.1f} {base}")
+            ds[i].append(d)
+            pen += a * size / 1000 * k
+    # move, hold, move: two stops per frame
+    n = len(frames)
+    times, idx = [], []
+    for f in range(n):
+        a = f / n
+        times += [a, a + .45 / n]
+        idx += [f, f]
+    times.append(1)
+    idx.append(0)
+    kt = ";".join(f"{v:.4f}" for v in times)
+    ks = ";".join([".7 0 .15 1"] * (len(times) - 1))
+    tm = f'dur="9.8s" begin="1.2s" repeatCount="indefinite" calcMode="spline" keyTimes="{kt}" keySplines="{ks}"'
+    out = []
+    for i in range(len(word)):
+        mv = "" if still else f'<animateTransform attributeName="transform" type="translate" values="{";".join(xs[i][q] for q in idx)}" {tm}/>'
+        sh = "" if still else f'<animate attributeName="d" values="{";".join(ds[i][q] for q in idx)}" {tm}/>'
+        out.append(f'<g transform="translate({xs[i][0]})">{mv}<g transform="scale({size / 1000:.4f})"><path d="{ds[i][0]}">{sh}</path></g></g>')
+    return out
+
+
+def hero(still):
+    def make(theme, m):
+        W, H = (420, 372) if m else (840, 560)
+        s = Svg(W, H, "light", "Viraj designs interfaces, prototypes ideas and ships products. Open to product and design internships.", bg=False)
+        x0 = 20 if m else 36
+        size = 268 if m else 470
+        cap = size * .70
+        base = round(x0 + 4 + cap)
+        s.add(rect(0, 0, W, H, 14, RED), f'<defs><clipPath id="up"><rect width="{W}" height="{base + 12}"/></clipPath></defs><g clip-path="url(#up)" fill="{INK}">')
+        for i, letter in enumerate(flex_name(x0, base, W - 2 * x0, size, still)):
+            rise = "" if still else s.anim(f"from{{transform:translateY({cap + 40:.0f}px)}}to{{transform:none}}", 1, OUT, i * .07, False)
+            s.add(f'<g class="{rise}">{letter}</g>')
+        s.add("</g>")
+        words = ["designs interfaces", "prototypes ideas", "ships products"]
+        rs = 41 if m else 80
+        ry = base + (58 if m else 92)
+        for i, w in enumerate(words[:1] if still else words):
+            a, b = i * 100 / 3, (i + 1) * 100 / 3
+            on, up, dn = "opacity:1;transform:none", "opacity:0;transform:translateY(-22px)", "opacity:0;transform:translateY(22px)"
+            f = (f"0%,{b - 3}%{{{on}}}{b}%{{{up}}}{b + .1}%,96%{{{dn}}}100%{{{on}}}" if i == 0 else
+                 f"0%,{a - .4}%{{{dn}}}{a + 2.5}%,{b - 3}%{{{on}}}{b - .5}%,100%{{{up}}}")
+            s.add(f'<g class="{"" if still else s.anim(f, 9.8, OUT, 1.2)}" {"" if i == 0 else "opacity=" + chr(34) + "0" + chr(34)}>{s.text(x0, ry, w, rs, "D", PAPER)}</g>')
+        fs = 17 if m else 21
+        fy = H - (30 if m else 36)
+        s.add(circ(x0 + 7, fy - fs * .35, 6, INK) if still else
+              circ(x0 + 7, fy - fs * .35, 6, INK, f'class="{s.anim("0%{opacity:.5;transform:scale(1)}70%,100%{opacity:0;transform:scale(3)}", 2.8, OUT)} c"') + circ(x0 + 7, fy - fs * .35, 6, INK),
+              s.text(x0 + 26, fy, "Open to product and design internships", fs, "S", INK))
+        if not m:
+            s.add(s.text(W - x0, fy, "Tiruchirappalli, India", fs, "S", INK, "end"))
+        return s
+    return make
 
 
 # ---------------------------------------------------------------- results
@@ -114,7 +129,7 @@ def results(theme, m):
                 q = x + n * 22
                 s.add(f'<g class="{s.anim(f, 7, IO, n * .04)}">{rect(q, ay, 58, 88, 7, col, f"""stroke="{c["line"]}" stroke-width="1.5" """)}'
                       + (rect(q + 10, ay + 12, 38, 28, 4, c["onyou"], 'opacity=".9"') + rect(q + 10, ay + 50, 30, 4, 2, c["onyou"]) + rect(q + 10, ay + 60, 20, 4, 2, c["onyou"]) if n == 6 else "") + "</g>")
-        s.add(s.text(x - 2, y + 156, big, 48, "E"), s.text(x, y + 196, name, 17, "S"))
+        s.add(s.text(x - 2, y + 160, big, 58, "D"), s.text(x, y + 196, name, 17, "S"))
         for j, l in enumerate(cap):
             s.add(s.text(x, y + 222 + j * 23, l, 17, "B", c["sub"]))
     return s
@@ -290,32 +305,46 @@ PROJECTS = {
 }
 
 
-def project(key, flip):
+POSTER = {"mobiliiq": (YELLOW, INK), "omnisearch": (GREEN, PAPER), "collision": (PINK, INK), "animeverse": (INK, PAPER)}
+
+
+def project(key):
     title, desc, lang, art = PROJECTS[key]
+    bg, fg = POSTER[key]
 
     def make(theme, m):
-        W, H = (420, 444) if m else (840, 296)
-        s = Svg(W, H, theme, f"{title}: {' '.join(desc)} {lang}.")
-        c = s.c
-        k = 388 / 300 if m else 430 / 300
-        aw, ah = 300 * k, 170 * k
-        ax, ay = (16, 16) if m else ((26 if flip else W - aw - 26), 26)
-        s.add(f'<defs><clipPath id="st"><rect width="300" height="170" rx="8"/></clipPath></defs>'
-              f'<g transform="translate({ax:.1f} {ay}) scale({k:.4f})" clip-path="url(#st)">{rect(0, 0, 300, 170, 8, c["panel"])}{art(s)}</g>')
-        tx = 24 if m else (486 if flip else 36)
-        ty = 300 if m else 104
-        s.add(s.text(tx, ty, title, 46 if m else 49, "E"))
-        for i, d in enumerate(desc):
-            s.add(s.text(tx, ty + 40 + i * 27, d, 20 if m else 19, "B", c["sub"]))
-        ly = H - 26 if m else H - 46
-        s.add(circ(tx + 6, ly - 6, 6, c["note"] if lang == "JavaScript" else c["you"] if lang == "Python" else c["sel"]), s.text(tx + 20, ly, lang, 17, "S"))
-        vx = tx + 20 + measure(lang, 17, "S") + 26
-        s.add(s.text(vx, ly, "View code", 17, "S", c["sel"]))
-        ax2 = vx + measure("View code", 17, "S") + 10
-        nud = s.anim("0%,60%,100%{transform:none}75%{transform:translateX(7px)}88%{transform:translateX(-1px)}", 3, IO)
-        s.add(f'<path class="{nud}" d="M{ax2:.1f} {ly - 6}h20m-7 -7l7 7l-7 7" fill="none" stroke="{c["sel"]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
+        W, x0 = (420, 20) if m else (840, 36)
+        s = Svg(W, 100, "light", f"{title}: {' '.join(desc)} {lang}.", bg=False)
+        size = min((W - 2 * x0) / measure(title, 1, "D"), 104 if m else 200)
+        base = x0 + size * .72
+        top = base + size * (.30 if "Q" in title else .16) + (8 if m else 14)
+        k = (W - 2 * x0) / 300 if m else 420 / 300
+        ah = 170 * k
+        s.h = round(top + ah + (152 if m else 36))
+        s.add(rect(0, 0, W, s.h, 14, bg))
+        s.add(s.text(x0 - size * .03, base, title, size, "D", fg))
+        ax = x0 if m else W - x0 - 420
+        s.add(f'<defs><clipPath id="st"><rect width="300" height="170" rx="6"/></clipPath></defs>'
+              f'<g transform="translate({ax:.1f} {top:.1f}) scale({k:.4f})" clip-path="url(#st)">{rect(0, 0, 300, 170, 6, PAPER)}{art(s)}</g>')
+        ty = top + ah + 34 if m else top + 24
+        lines = desc if m else WRAP[key]
+        for i, d in enumerate(lines):
+            s.add(s.text(x0, ty + i * (27 if m else 31), d, 20 if m else 24, "B", fg))
+        ly = s.h - 26 if m else s.h - x0 - 4
+        fs = 18 if m else 22
+        s.add(s.text(x0, ly, "View code", fs, "S", fg))
+        ax2 = x0 + measure("View code", fs, "S") + 12
+        nud = s.anim("0%,60%,100%{transform:none}75%{transform:translateX(9px)}88%{transform:translateX(-1px)}", 3, IO)
+        s.add(f'<path class="{nud}" d="M{ax2:.1f} {ly - fs * .35:.1f}h24m-8 -8l8 8l-8 8" fill="none" stroke="{fg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+        s.add(s.text(W - x0, ly, lang, fs, "B", fg, "end") if m else s.text(x0, ly - 34, lang, 19, "B", fg))
         return s
     return make
+
+
+WRAP = {"mobiliiq": ["Spots traffic bottlenecks", "and sends the nearest", "unit, in simulation."],
+        "omnisearch": ["Searches your PDFs,", "images and audio without", "leaving your laptop."],
+        "collision": ["A compact language", "model with its own NLP", "toolkit, for edge devices."],
+        "animeverse": ["A real-time 1v1", "crossover battle game", "you play in the browser."]}
 
 
 # ---------------------------------------------------------------- tools
@@ -405,9 +434,10 @@ def link(label, primary):
     return make
 
 
-PANELS = {"hero": hero, "results": results, "link-resume": link("Resume", False), "process": process, "tools": tools, "link-portfolio": link("See my portfolio", True), "link-linkedin": link("LinkedIn", False)}
-PANELS |= {k: project(k, i % 2 == 1) for i, k in enumerate(PROJECTS)}
+PANELS = {"results": results, "link-resume": link("Resume", False), "process": process, "tools": tools, "link-portfolio": link("See my portfolio", True), "link-linkedin": link("LinkedIn", False)}
 PANELS |= play.PANELS
+# Posters carry their own colour, so one file serves both themes.
+POSTERS = {"hero": hero(False), "hero-still": hero(True)} | {k: project(k) for k in PROJECTS}
 
 if __name__ == "__main__":
     DEST.mkdir(parents=True, exist_ok=True)
@@ -417,5 +447,10 @@ if __name__ == "__main__":
                 out = DEST / f"{name}-{theme}{'-m' if m else ''}.svg"
                 out.write_text(fn(theme, m).render(), encoding="utf-8")
                 print(f"{out.name:32}{out.stat().st_size / 1024:6.1f} KB")
+    for name, fn in POSTERS.items():
+        for m in (False, True):
+            out = DEST / f"{name}{'-m' if m else ''}.svg"
+            out.write_text(fn("light", m).render(), encoding="utf-8")
+            print(f"{out.name:32}{out.stat().st_size / 1024:6.1f} KB")
     if len(sys.argv) == 1:
         play.write_pages()

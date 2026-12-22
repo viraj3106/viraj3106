@@ -79,8 +79,8 @@ def card(n, opt):
                 s.add(box(44, 200, 312, 26, 8, c["soft"]))
         lab = f"Ship {opt.upper()}"
         nud = s.anim("0%,55%,100%{transform:none}72%{transform:translateX(7px)}86%{transform:translateX(-1px)}", 3.2, IO, .3 if opt == "b" else 0)
-        w = measure(lab, 30, "E")
-        s.add(s.text(24, 299, lab, 30, "E", c["sel"]),
+        w = measure(lab, 30, "D")
+        s.add(s.text(24, 299, lab, 30, "D", c["sel"]),
               f'<path class="{nud}" d="M{24 + w + 14:.1f} 289h26m-9 -9l9 9l-9 9" fill="none" stroke="{c["sel"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
         return s
     return make
@@ -92,7 +92,7 @@ def score(k):
         s = Svg(W, H, theme, f"You matched {k} of 3.")
         c = s.c
         size = 76 if m else 118
-        s.add(s.text(28 if m else 44, H * (.56 if m else .69), f"{k} of 3", size, "E"))
+        s.add(s.text(28 if m else 44, H * (.56 if m else .69), f"{k} of 3", size, "D"))
         r = 13 if m else 22
         for i in range(3):
             x, y = (42 + i * 40, H - 42) if m else (W - 226 + i * 70, H * .5)

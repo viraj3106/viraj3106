@@ -44,7 +44,7 @@ def card(theme, m, days, total):
     stats = [(total, "this past year" if m else "contributions in a year"), (str(active), "active days"), (str(best), "day best streak")]
     spots = [(24, 62), (190, 62), (292, 62)] if m else [(36, 70), (400, 70), (620, 70)]
     for (v, l), (x, y) in zip(stats, spots):
-        s.add(s.text(x, y, v, 36 if m else 46, "E"), s.text(x, y + 25, l, 15 if m else 17, "B", c["sub"]))
+        s.add(s.text(x, y, v, 36 if m else 46, "D"), s.text(x, y + 25, l, 15 if m else 17, "B", c["sub"]))
     first = date.fromisoformat(days[0][0])
     off = (first.weekday() + 1) % 7
     weeks = (len(days) + off + 6) // 7
