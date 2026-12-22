@@ -1,4 +1,4 @@
-<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/studio/hero-still-m.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-still.svg"><source media="(max-width: 600px)" srcset="assets/studio/hero-m.svg"><img src="assets/studio/hero.svg" alt="Viraj R designs interfaces, prototypes ideas and ships products. Open to product and design internships." width="100%"></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/studio/hero-still-m.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/hero-still.svg"><source media="(max-width: 600px)" srcset="assets/studio/hero-m.svg"><img src="assets/studio/hero.svg" alt="Viraj R designs interfaces, prototypes ideas and ships products. Available for product and design roles." width="100%"></picture>
 
 I'm a computer science student who designs products and builds them. I start with the people who'll use it, prototype in Figma, and stay with the work until it ships.
 

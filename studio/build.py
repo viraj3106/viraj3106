@@ -60,7 +60,7 @@ def flex_name(x0, base, width, size, still):
 def hero(still):
     def make(theme, m):
         W, H = (420, 372) if m else (840, 560)
-        s = Svg(W, H, "light", "Viraj designs interfaces, prototypes ideas and ships products. Open to product and design internships.", bg=False)
+        s = Svg(W, H, "light", "Viraj designs interfaces, prototypes ideas and ships products. Available for product and design roles.", bg=False)
         x0 = 20 if m else 36
         size = 268 if m else 470
         cap = size * .70
@@ -83,7 +83,7 @@ def hero(still):
         fy = H - (30 if m else 36)
         s.add(circ(x0 + 7, fy - fs * .35, 6, INK) if still else
               circ(x0 + 7, fy - fs * .35, 6, INK, f'class="{s.anim("0%{opacity:.5;transform:scale(1)}70%,100%{opacity:0;transform:scale(3)}", 2.8, OUT)} c"') + circ(x0 + 7, fy - fs * .35, 6, INK),
-              s.text(x0 + 26, fy, "Open to product and design internships", fs, "S", INK))
+              s.text(x0 + 26, fy, "Available for product and design roles", fs, "S", INK))
         if not m:
             s.add(s.text(W - x0, fy, "Tiruchirappalli, India", fs, "S", INK, "end"))
         return s
