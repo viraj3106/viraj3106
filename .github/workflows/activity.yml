@@ -1,0 +1,32 @@
+name: Redraw activity panel
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["studio/**", ".github/workflows/activity.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 studio/activity.py "$GITHUB_REPOSITORY_OWNER" "$RUNNER_TEMP/out"
+      - name: Publish to the output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan panels
+          cp "$RUNNER_TEMP"/out/*.svg .
+          git add -- *.svg
+          git commit -m "Redraw activity panel"
+          git push --force origin HEAD:output
