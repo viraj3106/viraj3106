@@ -16,69 +16,106 @@ def circ(x, y, r, fill="none", extra=""):
 
 # ---------------------------------------------------------------- hero
 def hero(theme, m):
-    W, H = (420, 440) if m else (840, 456)
-    s = Svg(W, H, theme, "Viraj R designs interfaces, prototypes ideas and ships products.")
+    W, H = (420, 326) if m else (840, 500)
+    s = Svg(W, H, theme, "Viraj R designs interfaces, prototypes ideas and ships products. Open to product and design internships.")
     c = s.c
-    size = 340 / measure("Viraj R", 1, "D") if m else 620 / measure("Viraj R", 1, "D")
-    nw = measure("Viraj R", size, "D")
-    bx, by, bw, bh = (40 - 12, 44, nw + 24, size * .98) if m else (52 - 16, 44, nw + 32, size * .96)
-    base = by + size * .80
-    k = .4
+    x0 = 28 if m else 44
+    size = (W - 2 * x0) / measure("Viraj R", 1, "D")
+    bx, by, bw, bh = x0 - 10, 34 if m else 40, W - 2 * x0 + 20, size * 1.06
+    base, k = by + size * .80, .36
     # Name, box and cursor share one clock and one easing, so the drag stays locked together.
-    p0, p1, D = 14, 58, 2.8
+    p0, p1, D = 14, 62, 3.2
     hold = lambda a: f"0%,{p0}%{{transform:{a};animation-timing-function:{IO}}}{p1}%,100%{{transform:none}}"
-    grow = s.anim(hold(f"scale({k})"), D, loop=False, extra=f"transform-origin:{bx:.1f}px {by:.1f}px")
     dx, dy = -(1 - k) * bw, -(1 - k) * bh
-    s.add(f'<g class="{grow}">', rect(bx, by, bw, bh, 0, "none", f'stroke="{c["sel"]}" stroke-width="2" vector-effect="non-scaling-stroke"'),
-          s.text(bx + (bw - nw) / 2, base, "Viraj R", size, "D"), "</g>")
+    grow = s.anim(hold(f"scale({k})"), D, loop=False, extra=f"transform-origin:{bx:.1f}px {by:.1f}px")
+    s.add(f'<g class="{grow}">{s.text(x0, base, "Viraj R", size, "D")}</g>')
+    # The selection is scaffolding: it does its job, then leaves the name alone.
+    gone = s.anim("0%,72%{opacity:1}86%,100%{opacity:0}", D, "linear", loop=False)
+    s.add(f'<g opacity="0" class="{gone}"><g class="{grow}">'
+          f'{rect(bx, by, bw, bh, 0, "none", f"""stroke="{c["sel"]}" stroke-width="1.5" vector-effect="non-scaling-stroke" """)}</g>')
     for hx, hy in ((0, 0), (1, 0), (0, 1), (1, 1)):
-        cls = s.anim(hold(f"translate({dx * hx:.1f}px,{dy * hy:.1f}px)"), D, loop=False) if hx or hy else ""
-        s.add(rect(bx + bw * hx - 5, by + bh * hy - 5, 10, 10, 1, c["panel"], f'class="{cls}" stroke="{c["sel"]}" stroke-width="2"'))
+        cls = s.anim(hold(f"translate({dx * hx:.1f}px,{dy * hy:.1f}px)"), D, loop=False)
+        s.add(rect(bx + bw * hx - 4, by + bh * hy - 4, 8, 8, 0, c["canvas"], f'class="{cls}" stroke="{c["sel"]}" stroke-width="1.5"'))
+    ex, ey = bx + bw, by + bh
+    drag = s.anim(f"0%{{transform:translate({dx + 70:.1f}px,{dy + 90:.1f}px);opacity:0;animation-timing-function:{OUT}}}"
+                  f"{p0 - 2}%,{p0}%{{transform:translate({dx:.1f}px,{dy:.1f}px);opacity:1;animation-timing-function:{IO}}}"
+                  f"{p1}%,100%{{transform:none;opacity:1}}", D, loop=False)
+    s.add(f'<g transform="translate({ex:.1f} {ey:.1f})"><path class="{drag}" d="M0 0V20L5.4 15.2 9 23 12.6 21.3 9.1 13.7 16.2 13.4Z" fill="{c["sel"]}"/></g></g>')
 
     # The sentence finishes itself.
-    words = ["designs interfaces.", "prototypes ideas.", "ships products."]
-    rs = 33 if m else 50
-    rx, ry = (40, by + bh + 62) if m else (52, by + bh + 84)
-    ws = [measure(w, rs, "D") for w in words]
-    L = 10.5
+    words = ["designs interfaces", "prototypes ideas", "ships products"]
+    rs = 36 if m else 58
+    ry = by + bh + (46 if m else 66)
+    late = s.anim("from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}", 1.2, OUT, 2.4, False)
+    s.add(f'<g class="{late}">')
     for i, w in enumerate(words):
         a, b = i * 100 / 3, (i + 1) * 100 / 3
-        on = "opacity:1;transform:none"
-        up, dn = "opacity:0;transform:translateY(-18px)", "opacity:0;transform:translateY(18px)"
+        on, up, dn = "opacity:1;transform:none", "opacity:0;transform:translateY(-16px)", "opacity:0;transform:translateY(16px)"
         if i == 0:
             f = f"0%,{b - 3}%{{{on}}}{b}%{{{up}}}{b + .1}%,96%{{{dn}}}100%{{{on}}}"
         else:
-            f = f"0%,{a - .5}%{{{dn}}}{a + 3}%,{b - 3.5}%{{{on}}}{b - .5}%,100%{{{up}}}"
-        cls = s.anim(f, L, OUT, 3)
-        s.add(f'<g class="{cls}" {"" if i == 0 else "opacity=" + chr(34) + "0" + chr(34)}>{s.text(rx, ry, w, rs, "D", c["sel"])}</g>')
+            f = f"0%,{a - 1.8}%{{{dn}}}{a + 2}%,{b - 3}%{{{on}}}{b - .5}%,100%{{{up}}}"
+        hide = "" if i == 0 else 'opacity="0"'
+        s.add(f'<g class="{s.anim(f, 12, OUT, 3.6)}" {hide}>{s.text(x0, ry, w, rs, "E", c["sel"])}</g>')
+    s.add("</g>")
 
-    # My cursor: drags the name, then walks along the sentence.
-    ex, ey = bx + bw, by + bh
-    fx, fy = rx + ws[0] + 6, ry - 6
-    intro = s.anim(f"0%{{transform:translate({ex + dx + 90 - fx:.1f}px,{ey + dy + 120 - fy:.1f}px);opacity:0;animation-timing-function:{OUT}}}"
-                   f"{p0 - 2}%,{p0}%{{transform:translate({ex + dx - fx:.1f}px,{ey + dy - fy:.1f}px);opacity:1;animation-timing-function:{IO}}}"
-                   f"{p1}%,{p1 + 6}%{{transform:translate({ex - fx:.1f}px,{ey - fy:.1f}px);opacity:1;animation-timing-function:{IO}}}"
-                   f"92%,100%{{transform:none;opacity:1}}", D, loop=False)
-    d1, d2 = ws[1] - ws[0], ws[2] - ws[0]
-    walk = s.anim(f"0%,30%{{transform:none}}35%,63%{{transform:translate({d1:.1f}px,0)}}"
-                  f"68%,95%{{transform:translate({d2:.1f}px,0)}}100%{{transform:none}}", L, IO, 3)
-    mine = f'<g transform="translate({fx:.1f} {fy:.1f})">{s.cursor("Viraj", c["sel"], c["onsel"], intro, walk)}</g>'
+    # A hairline draws across, then the one fact a recruiter needs.
+    ly = H - (72 if m else 70)
+    rule = s.anim("from{transform:scaleX(0)}to{transform:none}", 1.6, IO, 2.6, False, f"transform-origin:{x0}px 0")
+    fade = s.anim("from{opacity:0}to{opacity:1}", 1.2, "ease-out", 3.4, False)
+    pulse = s.anim("0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.8)}", 2.8, OUT)
+    fs = 17 if m else 20
+    s.add(f'<path class="{rule}" d="M{x0} {ly}H{W - x0}" stroke="{c["line"]}" stroke-width="1.5"/><g class="{fade}">',
+          circ(x0 + 6, ly + 32, 5, c["you"], f'class="{pulse} c"'), circ(x0 + 6, ly + 32, 5, c["you"]),
+          s.text(x0 + 24, ly + 32 + fs * .35, "Open to product and design internships", fs, "S"))
+    if not m:
+        s.add(s.text(W - x0, ly + 39, "Tiruchirappalli, India", fs, "B", c["sub"], "end"))
+    s.add("</g>")
+    return s
 
-    # Sticky note lands, visitor's cursor drops by.
-    q = 126 if m else 140
-    nx, ny = (258, H - q - 30) if m else (W - q - 44, H - q - 26)
-    drop = s.anim("0%{opacity:0;transform:translateY(-70px) rotate(-14deg) scale(1.12)}60%{opacity:1;transform:translateY(0) rotate(3deg)}"
-                  "80%{transform:rotate(-1.5deg)}100%{opacity:1;transform:none}", 1, OUT, 2.2, False)
-    sway = s.anim("0%,100%{transform:none}50%{transform:rotate(1.6deg)}", 5, "ease-in-out", 3.4, extra="transform-box:fill-box;transform-origin:50% 0")
-    fs = 19 if m else 21
-    lines = "".join(s.text(nx + 14, ny + (34 if m else 38) + i * fs * 1.16, t, fs, "D", c["noteink"])
-                    for i, t in enumerate(["Every", "feature", "begins with", "a user."]))
-    s.add(f'<g transform="rotate(4 {nx + q / 2} {ny + q / 2})"><g class="{drop} c"><g class="{sway}">'
-          f'{rect(nx, ny, q, q, 3, c["note"])}{lines}</g></g></g>')
-    vis = s.anim("0%{opacity:0;transform:translate(90px,70px)}100%{opacity:1;transform:none}", 1.3, OUT, 3.2, False)
-    rove = s.anim("0%,12%,100%{transform:none}30%,44%{transform:translate(-26px,14px)}62%,80%{transform:translate(12px,-20px)}", 8, IO, 4.8)
-    vx, vy = (nx - 44, ny + q - 50) if m else (nx - 40, ny + q - 40)
-    s.add(f'<g transform="translate({vx:.1f} {vy:.1f})">{s.cursor("You", c["you"], c["onyou"], vis, rove)}</g>', mine)
+
+# ---------------------------------------------------------------- results
+def results(theme, m):
+    W, H = (420, 874) if m else (840, 330)
+    s = Svg(W, H, theme, "AI Pamphlet Generator: a process of roughly 55 clicks redesigned as one flow. BOCT: 90% of business information in one place. "
+                         "Ollama alternative: local AI setup guided across 7 core screens.")
+    c = s.c
+    cols = [("AI Pamphlet Generator", "55 to 1", ["Roughly 55 clicks,", "redesigned as one flow"]),
+            ("BOCT", "90%", ["of business info, brought", "into one landing page"]),
+            ("Ollama alternative", "7 screens", ["that turn local AI setup", "into guided steps"])]
+    for i, (name, big, cap) in enumerate(cols):
+        x, y = (28, 30 + i * 284) if m else (44 + i * 262, 40)
+        if i:
+            s.add(f'<path d="M{x} {y - 20}H{W - 28}" stroke="{c["line"]}" stroke-width="1.5"/>' if m else
+                  f'<path d="M{x - 24} 40V{H - 40}" stroke="{c["line"]}" stroke-width="1.5"/>')
+        ay = y + 4
+        if i == 0:  # 55 clicks fold into one
+            for n in range(55):
+                px, py = x + 6 + (n % 11) * 19, ay + 6 + n // 11 * 19
+                f = f"0%,12%,96%,100%{{transform:none;opacity:1}}46%,84%{{transform:translate({x + 101 - px:.0f}px,{ay + 44 - py:.0f}px);opacity:{1 if n == 27 else 0}}}"
+                s.add(circ(px, py, 4.5, c["sel"] if n == 27 else c["mist"] if theme == "light" else c["line"], f'class="{s.anim(f, 7, IO, abs(n % 11 - 5) * .05)}"'))
+            s.add(f'<g opacity="0" class="{s.anim("0%,44%,88%,100%{opacity:0;transform:scale(.2)}56%,82%{opacity:1;transform:none}", 7, OUT)} c">{circ(x + 101, ay + 44, 30, c["sel"])}'
+                  f'<path d="M{x + 89} {ay + 44}l8 9l16 -18" fill="none" stroke="{c["onsel"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>')
+        elif i == 1:  # scattered information settles into one page
+            s.add(rect(x, ay, 196, 88, 8, c["panel"]))
+            for n in range(10):
+                px, py = x + 12 + (n % 5) * 35, ay + 12 + n // 5 * 34
+                ox, oy, ro = [(-8, 20, -20), (18, -8, 14), (-8, 26, 24), (20, 16, -16), (4, -6, 30), (-6, 6, 18), (22, 5, -26), (-20, -16, 12), (10, 6, -14), (0, 0, 0)][n]
+                if n == 9:
+                    s.add(rect(px, py, 30, 29, 4, "none", f'stroke="{c["line"]}" stroke-width="1.5" stroke-dasharray="4 4"'))
+                    continue
+                f = f"0%,10%,96%,100%{{transform:translate({ox}px,{oy}px) rotate({ro}deg);opacity:.55}}40%,84%{{transform:none;opacity:1}}"
+                s.add(rect(px, py, 30, 29, 4, [c["you"], c["mist"], c["note"], c["blush"]][n % 4], f'class="{s.anim(f, 7, IO, n * .07)} c"'))
+        else:  # seven screens open like a hand of cards
+            for n in range(7):
+                f = f"0%,10%,96%,100%{{transform:translateX({-n * 22}px)}}42%,84%{{transform:none}}"
+                col = c["you"] if n == 6 else c["panel"]
+                q = x + n * 22
+                s.add(f'<g class="{s.anim(f, 7, IO, n * .04)}">{rect(q, ay, 58, 88, 7, col, f"""stroke="{c["line"]}" stroke-width="1.5" """)}'
+                      + (rect(q + 10, ay + 12, 38, 28, 4, c["onyou"], 'opacity=".9"') + rect(q + 10, ay + 50, 30, 4, 2, c["onyou"]) + rect(q + 10, ay + 60, 20, 4, 2, c["onyou"]) if n == 6 else "") + "</g>")
+        s.add(s.text(x - 2, y + 156, big, 48, "E"), s.text(x, y + 196, name, 17, "S"))
+        for j, l in enumerate(cap):
+            s.add(s.text(x, y + 222 + j * 23, l, 17, "B", c["sub"]))
     return s
 
 
@@ -109,7 +146,7 @@ def process(theme, m):
         s.add(rect(x, y, fw, fh, 10, c["panel"]))
         P = x + 14
         if i == 0:
-            for j, (ox, oy, r, col) in enumerate([(14, 18, -5, c["note"]), (92, 32, 4, "#8FD8C9"), (22, 98, 3, "#FFB3A3"), (94, 114, -4, c["note"])]):
+            for j, (ox, oy, r, col) in enumerate([(14, 18, -5, c["note"]), (92, 32, 4, c["mist"]), (22, 98, 3, c["blush"]), (94, 114, -4, c["note"])]):
                 g = rect(x + ox, y + oy, 64, 64, 2, col) + "".join(rect(x + ox + 9, y + oy + 14 + l * 12, [44, 36, 24][l], 4, 2, c["noteink"], 'opacity=".55"') for l in range(3))
                 s.add(f'<g transform="rotate({r} {x + ox + 32} {y + oy + 32})"><g class="{beat(t + j * .28, "pop")}">{g}</g></g>')
             s.add(f'<path class="{beat(t + 1.4)}" d="M{x + 50} {y + 190}q34 18 74 0" fill="none" stroke="{c["sel"]}" stroke-width="3" stroke-linecap="round"/>')
@@ -123,10 +160,10 @@ def process(theme, m):
                      rect(P, y + 150, 120, 8, 4, c["line"]) + rect(P, y + 165, 82, 8, 4, c["line"]),
                      rect(P, y + 184, fw - 28, 30, 6, "none", st)]
         else:
-            scene = (rect(P, y + 52, fw - 28, 84, 8, "#8FD8C9") + circ(P + 108, y + 78, 13, c["note"]) +
-                     f'<path d="M{P} {y + 128}L{P + 44} {y + 84}L{P + 78} {y + 116}L{P + 100} {y + 98}L{P + 146} {y + 130}V{y + 128}Q{P + 146} {y + 136} {P + 138} {y + 136}H{P + 8}Q{P} {y + 136} {P} {y + 128}Z" fill="#007A68"/>')
+            scene = (rect(P, y + 52, fw - 28, 84, 8, c["mist"]) + circ(P + 108, y + 78, 13, c["note"]) +
+                     f'<path d="M{P} {y + 128}L{P + 44} {y + 84}L{P + 78} {y + 116}L{P + 100} {y + 98}L{P + 146} {y + 130}V{y + 128}Q{P + 146} {y + 136} {P + 138} {y + 136}H{P + 8}Q{P} {y + 136} {P} {y + 128}Z" fill="#1F5245"/>')
             btn = rect(P, y + 184, fw - 28, 30, 8, c["sel"]) + s.text(P + (fw - 28) / 2, y + 204, "Book a trip", 14, "S", c["onsel"], "middle")
-            parts = [circ(P + 12, y + 28, 12, "#FFB3A3") + s.text(P + 34, y + 33, "Weekend", 15, "S"), scene,
+            parts = [circ(P + 12, y + 28, 12, c["blush"]) + s.text(P + 34, y + 33, "Weekend", 15, "S"), scene,
                      s.text(P, y + 158, "Hill cabin", 15, "S") + s.text(P, y + 175, "2 nights", 13, "B", c["sub"]), btn]
         for j, p in enumerate(parts):
             if live and j == 3:
@@ -305,25 +342,101 @@ def project(key, flip):
     title, desc, lang, art = PROJECTS[key]
 
     def make(theme, m):
-        W, H = (420, 422) if m else (840, 236)
+        W, H = (420, 444) if m else (840, 296)
         s = Svg(W, H, theme, f"{title}: {' '.join(desc)} {lang}.")
         c = s.c
-        aw, ah, k = (380, 215, 380 / 300) if m else (346, 196, 346 / 300)
-        ax, ay = (20, 20) if m else ((20, 20) if flip else (W - aw - 20, 20))
+        k = 388 / 300 if m else 430 / 300
+        aw, ah = 300 * k, 170 * k
+        ax, ay = (16, 16) if m else ((26 if flip else W - aw - 26), 26)
         s.add(f'<defs><clipPath id="st"><rect width="300" height="170" rx="8"/></clipPath></defs>'
-              f'<g transform="translate({ax} {ay}) scale({k:.4f})" clip-path="url(#st)">{rect(0, 0, 300, 170, 8, c["panel"])}{art(s)}</g>')
-        tx = 24 if m else (398 if flip else 34)
-        ty = 288 if m else 88
-        s.add(s.text(tx, ty, title, 44 if m else 50, "D"))
+              f'<g transform="translate({ax:.1f} {ay}) scale({k:.4f})" clip-path="url(#st)">{rect(0, 0, 300, 170, 8, c["panel"])}{art(s)}</g>')
+        tx = 24 if m else (486 if flip else 36)
+        ty = 300 if m else 104
+        s.add(s.text(tx, ty, title, 46 if m else 49, "E"))
         for i, d in enumerate(desc):
-            s.add(s.text(tx, ty + 38 + i * 27, d, 20 if m else 21, "B", c["sub"]))
-        ly = H - 24 if m else H - 34
+            s.add(s.text(tx, ty + 40 + i * 27, d, 20 if m else 19, "B", c["sub"]))
+        ly = H - 26 if m else H - 46
         s.add(circ(tx + 6, ly - 6, 6, c["note"] if lang == "JavaScript" else c["you"] if lang == "Python" else c["sel"]), s.text(tx + 20, ly, lang, 17, "S"))
-        ax2 = tx + 20 + measure(lang, 17, "S") + 16
+        vx = tx + 20 + measure(lang, 17, "S") + 26
+        s.add(s.text(vx, ly, "View code", 17, "S", c["sel"]))
+        ax2 = vx + measure("View code", 17, "S") + 10
         nud = s.anim("0%,60%,100%{transform:none}75%{transform:translateX(7px)}88%{transform:translateX(-1px)}", 3, IO)
-        s.add(f'<path class="{nud}" d="M{ax2:.1f} {ly - 6}h20m-7 -7l7 7l-7 7" fill="none" stroke="{c["ink"]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
+        s.add(f'<path class="{nud}" d="M{ax2:.1f} {ly - 6}h20m-7 -7l7 7l-7 7" fill="none" stroke="{c["sel"]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
         return s
     return make
+
+
+# ---------------------------------------------------------------- tools
+MAIN_TOOLS = [("Figma", "Design and prototype"), ("Stitch", "Prompt to first UI"), ("Antigravity", "Build with agents"), ("Claude Code", "Ship from the terminal")]
+MORE_TOOLS = [("Code", ["React", "Next.js", "TypeScript", "Tailwind CSS", "Python"]),
+              ("Data and hosting", ["Firebase", "MySQL", "GitHub", "Vercel", "Netlify"]),
+              ("AI", ["Claude", "ChatGPT", "Lovable", "Replit"]),
+              ("Planning", ["Notion", "Jira", "Miro", "Canva"])]
+
+
+def tool_art(s, i, x, y, w, h):
+    """Each tool moves the way its name or job suggests. Drawn motifs, not logos."""
+    c, cx, cy = s.c, x + w / 2, y + h / 2
+    if i == 0:  # a shape being resized, handles in step
+        D, k = 4, 26
+        o = rect(cx - 30, cy - 26, 60, 52, 0, c["mist"], f'class="{s.anim("0%,15%,100%{transform:none}45%,70%{transform:scaleX(1.8667)}", D)} c"')
+        o += "".join(f'<path class="{s.anim(f"0%,15%,100%{{transform:none}}45%,70%{{transform:translateX({sg * k}px)}}", D)}" d="M{cx + sg * 30} {cy - 26}v52" stroke="{c["sel"]}" stroke-width="2"/>' for sg in (-1, 1))
+        o += "".join(f'<path class="{s.anim("0%,15%,100%{transform:none}45%,70%{transform:scaleX(1.8667)}", D)} c" d="M{cx - 30} {cy + sg * 26}h60" stroke="{c["sel"]}" stroke-width="2"/>' for sg in (-1, 1))
+        for sg in (-1, 1):
+            m = s.anim(f"0%,15%,100%{{transform:none}}45%,70%{{transform:translateX({sg * k}px)}}", D)
+            o += "".join(rect(cx + sg * 30 - 5, cy + v * 26 - 5, 10, 10, 1, c["panel"], f'class="{m}" stroke="{c["sel"]}" stroke-width="2"') for v in (-1, 1))
+        return o
+    if i == 1:  # a running stitch joins two patches
+        run = s.anim("from{stroke-dashoffset:40}to{stroke-dashoffset:0}", 1.6, "linear")
+        near = lambda sg: s.anim(f"0%,100%{{transform:translateX({sg * 7}px)}}40%,80%{{transform:none}}", 4)
+        return (f'<g class="{near(-1)}">{rect(cx - 58, cy - 28, 58, 56, 6, c["note"])}</g><g class="{near(1)}">{rect(cx, cy - 28, 58, 56, 6, c["blush"])}</g>'
+                f'<path class="{run}" d="M{cx - 44} {cy + 14}C{cx - 22} {cy - 30} {cx + 22} {cy + 30} {cx + 44} {cy - 14}" fill="none" stroke="{c["noteink"]}" stroke-width="4" stroke-linecap="round" stroke-dasharray="11 9"/>')
+    if i == 2:  # blocks ignore gravity
+        o = rect(cx - 50, cy + 36, 100, 5, 2.5, c["line"])
+        for j, (ox, z, col) in enumerate([(-42, 24, c["you"]), (-12, 30, c["sel"]), (22, 20, c["note"])]):
+            up = [30, 40, 50][j]
+            f = f"0%,12%,100%{{transform:none}}50%{{transform:translateY(-{up}px) rotate({[-14, 10, 24][j]}deg)}}62%{{transform:translateY(-{up - 6}px) rotate({[-10, 6, 30][j]}deg)}}"
+            o += f'<g class="{s.anim(f, 5, IO, j * .18)} c">{rect(cx + ox, cy + 35 - z, z, z, 5, col)}</g>'
+        return o
+    o = rect(cx - 66, cy - 36, 132, 72, 8, "#17171B", f'stroke="{c["line"]}" stroke-width="1.5"')  # terminal
+    o += f'<path d="M{cx - 54} {cy - 23}l6 6l-6 6" fill="none" stroke="#FF6A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    pen, a = cx - 40, 4
+    for ch in "ship it":
+        if ch != " ":
+            o += f'<g class="{s.anim(f"0%,{a}%{{opacity:0}}{a + .1}%,94%{{opacity:1}}96%,100%{{opacity:0}}", 5, "linear")}">{s.text(pen, cy - 11, ch, 16, "S", "#F3F3F5")}</g>'
+        pen, a = pen + measure(ch, 16, "S"), a + 3
+    for j, (wd, col) in enumerate([(84, "#6B6E78"), (58, "#6B6E78")]):
+        b = 34 + j * 9
+        o += rect(cx - 54, cy + 2 + j * 12, wd, 5, 2.5, col, f'class="{s.anim(f"0%,{b}%{{transform:scaleX(0)}}{b + 8}%,94%{{transform:none;opacity:1}}96%,100%{{transform:none;opacity:0}}", 5, OUT, extra="transform-box:fill-box;transform-origin:0 50%")}"')
+    o += f'<path class="{s.anim("0%,56%{opacity:0;stroke-dashoffset:24}57%{opacity:1;stroke-dashoffset:24}64%,94%{opacity:1;stroke-dashoffset:0}96%,100%{opacity:0;stroke-dashoffset:0}", 5)}" d="M{cx + 40} {cy + 18}l5 5l10 -11" stroke-dasharray="24" fill="none" stroke="#2CC4AB" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+    return o
+
+
+def tools(theme, m):
+    W = 420 if m else 840
+    fw, fh = 174, 122
+    pos = [(26, 26), (220, 26), (26, 222), (220, 222)] if m else [(36 + i * 198, 32) for i in range(4)]
+    left, right = pos[0][0], W - pos[0][0]
+    top, rh = pos[-1][1] + fh + 72, 74 if m else 50
+    s = Svg(W, top + len(MORE_TOOLS) * rh + 18, theme,
+            "Tools I use: " + ", ".join([n for n, _ in MAIN_TOOLS] + [t for _, g in MORE_TOOLS for t in g]) + ".")
+    c = s.c
+    for i, ((x, y), (name, job)) in enumerate(zip(pos, MAIN_TOOLS)):
+        s.add(rect(x, y, fw, fh, 10, c["panel"]), tool_art(s, i, x, y, fw, fh),
+              s.text(x, y + fh + 27, name, 20, "S"), s.text(x, y + fh + 48, job, 15, "B", c["sub"]))
+    for i, (group, items) in enumerate(MORE_TOOLS):
+        y = top + i * rh
+        s.add(f'<path d="M{left} {y}H{right}" stroke="{c["line"]}" stroke-width="1.5"/>')
+        # a highlight travels down the index, one line at a time
+        glide = s.anim("0%,24%,100%{transform:scaleX(0);opacity:1}10%,16%{transform:none;opacity:1}23%{transform:none;opacity:0}", 8, IO, i * 1.6, extra=f"transform-origin:{left}px 0")
+        s.add(f'<path opacity="0" class="{glide}" d="M{left} {y}H{right}" stroke="{c["sel"]}" stroke-width="2"/>')
+        s.add(s.text(left, y + (28 if m else 32), group, 16 if m else 18, "B", c["sub"]))
+        x, ty = (left, y + 54) if m else (left + 198, y + 32)
+        for t in items:
+            fs = 15 if m else 18
+            s.add(s.text(x, ty, t, fs, "S"))
+            x += measure(t, fs, "S") + (13 if m else 26)
+    return s
 
 
 # ---------------------------------------------------------------- links
@@ -340,7 +453,7 @@ def link(label, primary):
     return make
 
 
-PANELS = {"hero": hero, "process": process, "micro": micro, "link-portfolio": link("See my portfolio", True), "link-linkedin": link("LinkedIn", False)}
+PANELS = {"hero": hero, "results": results, "link-resume": link("Resume", False), "process": process, "micro": micro, "tools": tools, "link-portfolio": link("See my portfolio", True), "link-linkedin": link("LinkedIn", False)}
 PANELS |= {k: project(k, i % 2 == 1) for i, k in enumerate(PROJECTS)}
 
 if __name__ == "__main__":

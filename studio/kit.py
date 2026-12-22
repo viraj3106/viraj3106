@@ -5,14 +5,12 @@ from pathlib import Path
 GLYPHS = json.loads((Path(__file__).parent / "glyphs.json").read_text(encoding="utf-8"))
 
 THEMES = {
-    "light": dict(canvas="#ECEDEF", dot="#D2D4D9", ink="#17171B", sub="#555761", panel="#FFFFFF",
-                  line="#C6C8CF", soft="#DDDFE4", sel="#D93A1C", onsel="#FFFFFF", you="#007A68",
-                  onyou="#FFFFFF", note="#FFD449", noteink="#2B2410",
-                  heat=["#DCDEE3", "#F6BBAF", "#EF8A75", "#E35B3E", "#B92B10"]),
-    "dark": dict(canvas="#17181B", dot="#2B2D33", ink="#F3F3F5", sub="#A9ACB6", panel="#24262B",
-                 line="#444751", soft="#30333A", sel="#FF6A4D", onsel="#1B0D09", you="#2CC4AB",
-                 onyou="#04211C", note="#FFD449", noteink="#2B2410",
-                 heat=["#26282E", "#5A2A20", "#96402D", "#DB573C", "#FF9B85"]),
+    "light": dict(canvas="#EFF1EF", ink="#141816", sub="#535B57", panel="#FFFFFF", line="#C5CBC7", soft="#DFE4E0",
+                  sel="#B23A1E", onsel="#FFFFFF", you="#1F5245", onyou="#FFFFFF", note="#E3BC62", noteink="#2B2410",
+                  mist="#BCD5CB", blush="#E9BFB1", heat=["#DDE2DE", "#B4CDC3", "#7FA899", "#477A69", "#1F5245"]),
+    "dark": dict(canvas="#131715", ink="#F1F4F1", sub="#A5AEA9", panel="#1F2522", line="#414A45", soft="#2B322E",
+                 sel="#FF8563", onsel="#220D06", you="#84C5AF", onyou="#0B211A", note="#E3BC62", noteink="#2B2410",
+                 mist="#BCD5CB", blush="#E9BFB1", heat=["#222825", "#2C4A40", "#3F705F", "#5F9C88", "#9ADBC5"]),
 }
 
 OUT = "cubic-bezier(.16,1,.3,1)"      # settle
@@ -30,10 +28,7 @@ class Svg:
         self.w, self.h, self.c, self.title = w, h, THEMES[theme], title
         self.used, self.body, self.css, self.n = {}, [], [], 0
         if bg:
-            self.add(f'<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">'
-                     f'<circle cx="10" cy="10" r="1.1" fill="{self.c["dot"]}"/></pattern></defs>'
-                     f'<rect width="{w}" height="{h}" rx="14" fill="{self.c["canvas"]}"/>'
-                     f'<rect width="{w}" height="{h}" rx="14" fill="url(#dots)"/>')
+            self.add(f'<rect width="{w}" height="{h}" rx="14" fill="{self.c["canvas"]}"/>')
 
     def add(self, *parts):
         self.body.extend(parts)

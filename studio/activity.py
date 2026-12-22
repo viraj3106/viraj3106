@@ -36,21 +36,21 @@ def streaks(levels):
 
 def card(theme, m, days, total):
     levels = [v for _, v in days]
-    cur, best = streaks(levels)
+    _, best = streaks(levels)
     active = sum(v > 0 for v in levels)
-    W, H = (420, 330) if m else (840, 268)
-    s = Svg(W, H, theme, f"{total} contributions in the last year, {active} active days, longest streak {best} days, current streak {cur} days.")
+    W, H = (420, 262) if m else (840, 268)
+    s = Svg(W, H, theme, f"{total} contributions in the last year, {active} active days, longest streak {best} days.")
     c = s.c
-    stats = [(total, "contributions in a year"), (str(active), "active days"), (str(best), "day best streak"), (str(cur), "day streak now")]
-    spots = [(24, 62), (270, 62), (24, 134), (270, 134)] if m else [(36, 70), (330, 70), (500, 70), (680, 70)]
+    stats = [(total, "this past year" if m else "contributions in a year"), (str(active), "active days"), (str(best), "day best streak")]
+    spots = [(24, 62), (190, 62), (292, 62)] if m else [(36, 70), (400, 70), (620, 70)]
     for (v, l), (x, y) in zip(stats, spots):
-        s.add(s.text(x, y, v, 42 if m else 50, "D"), s.text(x, y + 25, l, 15 if m else 17, "B", c["sub"]))
+        s.add(s.text(x, y, v, 36 if m else 46, "E"), s.text(x, y + 25, l, 15 if m else 17, "B", c["sub"]))
     first = date.fromisoformat(days[0][0])
     off = (first.weekday() + 1) % 7
     weeks = (len(days) + off + 6) // 7
     show = 25 if m else weeks
     step = (W - (48 if m else 72)) / show
-    cell, x0, y0 = step * .8, 24 if m else 36, 190 if m else 126
+    cell, x0, y0 = step * .8, 24 if m else 36, 120 if m else 126
     cols = {}
     for i, v in enumerate(levels):
         w, d = divmod(i + off, 7)
